@@ -474,9 +474,13 @@ let mi=0; setInterval(()=>{const ms=box2.children;ms[mi].className="m off";mi=(m
 
 /* ===== Données en direct (ESPN, sans clé ni quota) : score du match suivi, multiplex, classement ===== */
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const norm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
-const EQ=norm(get("equipe","real madrid"));
-const isMe=t=>!!EQ && [t.displayName,t.shortDisplayName,t.name,t.location].some(n=>n&&norm(n).includes(EQ));
+const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+/* équipe suivie : &equipe=… sinon le match affiché sur l'overlay principal (même site, même mémoire), sinon le Real */
+const LPM=(()=>{ try{ const m=JSON.parse(localStorage.getItem("lp_match")||"null"); return m && Date.now()-m.at<14*3600e3 ? m : null; }catch(e){ return null; } })();
+const EQ=norm(get("equipe", LPM ? LPM.home : "real madrid"));
+// si l'overlay principal change de match pendant le live, les scènes suivent
+addEventListener("storage",e=>{ if(e.key==="lp_match" && !qs.get("equipe")) location.reload(); });
+const isMe=t=>!!EQ && [t.displayName,t.shortDisplayName,t.name].some(n=>{ const v=norm(n); return !!v && v.includes(EQ); });
 let EV=[], ST=[], ROWS=[];
 const stat=(e,n)=>{const x=(e.stats||[]).find(s=>s.name===n);return x?Number(x.value):0;};
 function ymd(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");}

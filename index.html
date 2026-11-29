@@ -2103,6 +2103,8 @@ function update(f){
   S.fx=f;
   refreshTheme();
   setTeamColors(f);
+  // partage le match en cours avec l'overlay react (scènes mi-temps, débat, classement…) : même site, même mémoire
+  if(!S.demo && first){ try{ localStorage.setItem("lp_match",JSON.stringify({home:f.teams.home.name,away:f.teams.away.name,lid:f.league&&f.league.id,at:Date.now()})); }catch(e){} }
   if(!S.demo) syncClock(f);
   renderScore(f,prev); renderStats(f); renderLineups(f); renderEvents(f); renderResult(f);
   detect(f,first);
