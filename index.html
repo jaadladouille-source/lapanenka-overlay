@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=1080">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=Lexend:wght@300..900&family=Manrope:wght@400..800&family=Sofia+Sans+Extra+Condensed:wght@500..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@500..900&family=Archivo:wdth,wght@62..125,100..900&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=Lexend:wght@300..900&family=Manrope:wght@400..800&family=Sofia+Sans+Extra+Condensed:wght@500..900&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    LA PANENKA — OVERLAY LIVE VERTICAL 1080 x 1920 (OBS)
@@ -298,7 +298,7 @@ body.live #status,body.live .hint,body.live .cam-ph{display:none!important}
 .ghost{display:none}
 .cam-prism{display:none}
 .g-league,.b-league{display:none}
-#bgLayer .dec-lfp,#bgLayer .dec-ucl,#bgLayer .dec-lla,#bgLayer .dec-unl,#bgLayer .dec-mar{display:none}
+#bgLayer .dec-lfp,#bgLayer .dec-ucl,#bgLayer .dec-lla,#bgLayer .dec-unl,#bgLayer .dec-mar,#bgLayer .dec-epl{display:none}
 html[data-skin] #bgLayer .dec-laliga{display:none}
 
 /* =====================================================================
@@ -729,6 +729,140 @@ html[data-skin=lla] .sbox{border-radius:14px;background:var(--nav)}
 html[data-skin=lla] .sbox button.pri{background:var(--co);color:#fff}
 
 /* =====================================================================
+   SKIN EPL — PREMIER LEAGUE (identité DesignStudio 2016, habillage TV Premier Sans)
+   Violet profond #37003C en base, et des aplats vifs qui se répondent :
+   vert #00FF85, cyan #04F5FF, rose #E90052 (le rose = le direct, les alertes).
+   Typo : la Premier Sans est géométrique, ronde, très grasse, « a » à deux étages
+   et « g » ouvert : Figtree, gratuite, a la même construction.
+   Motif : les éclats en zigzag de la crinière, posés en tuiles de couleur (comme
+   les affiches de lancement), qui pivotent et changent de couleur. Dégradé cyan → vert
+   des bandeaux TV. Pas de reprise du lion : le logo de l'API reste à sa place.
+   ===================================================================== */
+html[data-skin=epl]{
+  --pp:#37003c; --gr:#00ff85; --cy:#04f5ff; --pk:#e90052; --yl:#ebff00; --pw:#ffffff;
+  --grad:linear-gradient(90deg,#04f5ff,#00ff85);
+  --cream:#ffffff; --muted:rgba(255,255,255,.62); --line:rgba(255,255,255,.1); --tile:rgba(255,255,255,.07);
+  --anton:"Figtree","Arial",sans-serif; --cond:"Figtree","Arial",sans-serif; --ui:"Figtree",system-ui,sans-serif;
+}
+html[data-skin=epl] :is(.digits,.vs,#clock,.wm b,.sv,.pl b,.ev .m,.mc .s,.rc-s,.tsc,.g-score,.sbox h2,.trow .tt,.sg-top b,#banner .b1,.g-word,.g-scorer){font-weight:900;letter-spacing:-.02em}
+html[data-skin=epl] :is(.pill,#leagueName,.host b,#tabTitle,#ltSub .s1,#banner .b2,.g-team,.tk-txt b,.var-ic,#banner .bcr,.tname,.tk-item,.mc .n,.rc-t span,.pl span,.ev .t){font-weight:800;letter-spacing:-.01em}
+html[data-skin=epl] :is(.tname,#banner .b2,.g-team,#tabTitle,.tk-item){text-transform:none}
+html[data-skin=epl] :is(.over,#round,.scorers,.host span,.lt-r,.tk-txt small,.sl span,.lu-head small,.ev .t small,.mc .mm,.rc-ctx,#banner .b0,.g-meta,.tk-promo,.tmin,.empty){font-weight:600}
+
+/* Étiquettes : pilules bien rondes */
+html[data-skin=epl] .pill{border-radius:999px;font-size:19px;padding:9px 18px}
+html[data-skin=epl] .pill.dark{background:rgba(255,255,255,.1);box-shadow:none;color:#fff}
+html[data-skin=epl] .pill.white{background:#fff;color:var(--pp)}
+html[data-skin=epl] #livePill.red{background:var(--pk);color:#fff}
+
+/* Panneaux : violet, bandeau dégradé cyan → vert */
+html[data-skin=epl] .panel{border-radius:20px;background:var(--nav);box-shadow:none;transition:none}
+html[data-skin=epl] .panel::before{height:8px;background:var(--grad)}
+
+/* Tableau de score */
+html[data-skin=epl] #score{padding-top:24px}
+html[data-skin=epl] .lg{width:auto;height:50px;border-radius:12px;background:#fff;padding:6px}
+html[data-skin=epl] .lg img{width:auto;height:38px}
+html[data-skin=epl] #leagueName{font-size:24px}
+html[data-skin=epl] #round{font-size:18px}
+html[data-skin=epl] .crest{width:112px;height:112px;border-radius:50%;padding:14px;background:#fff;box-shadow:0 0 0 5px var(--home)}
+html[data-skin=epl] .team.away .crest{box-shadow:0 0 0 5px var(--away)}
+html[data-skin=epl] .tname{font-size:36px;padding-bottom:14px}
+html[data-skin=epl] .tname::after{left:38%;right:38%;height:7px;border-radius:4px}
+html[data-skin=epl] .digits{gap:8px;font-size:130px;height:140px;color:#fff}
+html[data-skin=epl] .digit{min-width:88px}
+html[data-skin=epl] .digit.bump{animation:bumpEpl 1.3s var(--ease)}
+@keyframes bumpEpl{0%{transform:scale(1)}20%{transform:scale(1.14);color:var(--gr)}100%{transform:scale(1)}}
+html[data-skin=epl] .sep{font-size:0;width:22px;height:22px;border-radius:50%;background:var(--grad);top:2px;margin:0 10px}
+html[data-skin=epl] .vs{font-size:110px;height:140px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-skin=epl] #clock{background:var(--grad);color:var(--pp);border-radius:999px;font-size:30px;padding:9px 26px}
+html[data-skin=epl] #clock.long{font-size:21px}
+html[data-skin=epl] .scorers{font-size:17px}
+
+/* Webcam : coins en éclats de couleur, coins arrondis */
+html[data-skin=epl] .cam-ph{border-radius:14px;background:repeating-linear-gradient(-40deg,#42004a 0 24px,#3a0041 24px 48px)}
+html[data-skin=epl] .cam-border{inset:-10px;border:0;border-radius:24px;transition:none;
+  background:
+    linear-gradient(135deg,var(--cy) 0 50%,transparent 50%) left top/60px 60px no-repeat,
+    linear-gradient(225deg,var(--gr) 0 50%,transparent 50%) right top/60px 60px no-repeat,
+    linear-gradient(45deg,var(--pk) 0 50%,transparent 50%) left bottom/60px 60px no-repeat,
+    linear-gradient(315deg,var(--yl) 0 50%,transparent 50%) right bottom/60px 60px no-repeat}
+html[data-skin=epl] .cam-border::after{content:"";position:absolute;inset:10px;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+html[data-skin=epl] #goal.show ~ #cam .cam-border{background:var(--gcol)}
+
+/* Bandeau identité + objectif abonnés */
+html[data-skin=epl] .lt{border-radius:18px}
+html[data-skin=epl] #ltId,html[data-skin=epl] #ltToast{background:var(--nav);box-shadow:none}
+html[data-skin=epl] .wm{border-radius:12px;background:var(--grad);box-shadow:none}
+html[data-skin=epl] .wm b{color:var(--pp)}
+html[data-skin=epl] .host b{font-size:30px}
+html[data-skin=epl] .lt-r{color:var(--cy)}
+html[data-skin=epl] #ltToast .tk-ic{border-radius:50%}
+html[data-skin=epl] #ltSub{background:var(--gr);color:var(--pp)}
+html[data-skin=epl] #ltSub .s2{color:var(--pp)}
+html[data-skin=epl] #ltSub .pill.red{background:var(--pp);color:#fff}
+
+/* Panneau d'infos */
+html[data-skin=epl] #tabTitle{font-size:30px}
+html[data-skin=epl] .dots i{border-radius:999px;height:10px}
+html[data-skin=epl] .dots i.on{background:var(--gr)}
+html[data-skin=epl] .prog i{background:var(--grad)}
+html[data-skin=epl] .sv{font-size:34px}
+html[data-skin=epl] .sv.lead{color:var(--gr)}
+html[data-skin=epl] .dbar>div{height:10px;border-radius:999px;background:rgba(255,255,255,.1)}
+html[data-skin=epl] .dbar i{border-radius:999px}
+html[data-skin=epl] .pitch{border-radius:16px;background:#2c0031 repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 62px,transparent 62px 124px);box-shadow:inset 0 0 0 2px rgba(4,245,255,.25)}
+html[data-skin=epl] .pl b{border-radius:50%;font-size:16px;width:36px}
+html[data-skin=epl] .pl span{background:rgba(36,0,40,.88);border-radius:999px;font-size:16px}
+html[data-skin=epl] .ev .m{color:var(--gr);font-size:26px}
+html[data-skin=epl] .ev .t{font-size:24px}
+html[data-skin=epl] .mc{border-radius:14px;background:rgba(255,255,255,.07)}
+html[data-skin=epl] .mc .n{font-size:20px}
+html[data-skin=epl] .mc .s{background:#fff;color:var(--pp);border-radius:999px;font-size:26px}
+html[data-skin=epl] .mc .mm{color:var(--cy)}
+html[data-skin=epl] .rc-s{display:flex;align-items:center;gap:22px;font-size:140px;color:#fff}
+html[data-skin=epl] .rc-s i{font-size:0;width:30px;height:30px;border-radius:50%;background:var(--grad)}
+html[data-skin=epl] .rc-t span{font-size:28px}
+/* Moments clés : page rose, comme la page magazine du lancement */
+html[data-skin=epl] #banner{background:var(--pk)}
+html[data-skin=epl] #banner::before{width:14px;background:var(--grad)}
+html[data-skin=epl] #banner .b0{color:rgba(255,255,255,.8)}
+html[data-skin=epl] #banner .b1{font-size:112px;color:#fff;line-height:.92}
+html[data-skin=epl] #banner .b2{color:var(--pp);font-size:32px}
+html[data-skin=epl] #banner .bcr{color:#fff}
+
+/* Bandeau défilant */
+html[data-skin=epl] #ticker{border-radius:18px;background:var(--nav);box-shadow:none}
+html[data-skin=epl] #tkLabel{background:var(--grad);color:var(--pp);border-radius:999px}
+html[data-skin=epl] .tk-view{box-shadow:none}
+html[data-skin=epl] .tk-item{font-size:24px;border-right-color:rgba(255,255,255,.1)}
+html[data-skin=epl] .tsc{background:#fff;color:var(--pp);border-radius:999px;font-size:22px}
+html[data-skin=epl] .tmin{color:var(--gr)}
+
+/* BUT : le mot en dégradé cyan → vert, qui défile */
+html[data-skin=epl] .g-top,html[data-skin=epl] .g-bot{border-radius:22px}
+html[data-skin=epl] .g-crest{width:116px;height:116px;border-radius:50%;background:#fff;padding:12px}
+html[data-skin=epl] .g-word{font-size:190px;background:linear-gradient(90deg,#04f5ff,#00ff85,#ebff00,#04f5ff) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:eplGrad 2.4s linear infinite;padding:0 6px}
+@keyframes eplGrad{to{background-position:300% 0}}
+html[data-skin=epl] .g-bot{background:var(--nav)}
+html[data-skin=epl] .g-scorer{font-size:120px;line-height:.95}
+html[data-skin=epl] .g-team{font-size:26px}
+html[data-skin=epl] .g-score i{color:var(--gr)}
+
+/* Fond : violet + tuiles d'éclats qui pivotent et changent de couleur */
+html[data-skin=epl] #bgLayer .dec-epl{display:inline}
+html[data-skin=epl] #bgLayer .holeg{clip-path:url(#holeLla)}
+@keyframes eplTurn{0%,22%{transform:rotate(0)}25%,47%{transform:rotate(90deg)}50%,72%{transform:rotate(180deg)}75%,97%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+@keyframes eplCyc{0%,20%{fill:#00ff85}25%,45%{fill:#04f5ff}50%,70%{fill:#e90052}75%,95%{fill:#ebff00}100%{fill:#00ff85}}
+html[data-skin=epl] #bgLayer .ep-turn{transform-box:fill-box;transform-origin:center;animation:eplTurn 9s cubic-bezier(.7,0,.2,1) infinite}
+html[data-skin=epl] #bgLayer .ep-cyc{animation:eplCyc 12s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){html[data-skin=epl] :is(#bgLayer .ep-turn,#bgLayer .ep-cyc,.g-word){animation:none}}
+
+/* Réglages */
+html[data-skin=epl] .sbox{border-radius:20px;background:var(--nav)}
+html[data-skin=epl] .sbox button.pri{background:var(--grad);color:var(--pp)}
+
+/* =====================================================================
    SKIN UNL — LIGUE DES NATIONS (identité Y&R Branding 2017, « the Nations Flag »)
    Le module de base : un losange aux couleurs d'un pays, avec le rond central
    du terrain coupé en deux moitiés de drapeau. Entre les losanges, des triangles
@@ -939,6 +1073,10 @@ html[data-skin=ucl] .sg-bar i{background:var(--prism)}
       <clipPath id="holeUnl"><path clip-rule="evenodd" d="M0 0H1080V1920H0Z M56 466H1024A16 16 0 0 1 1040 482V1110A16 16 0 0 1 1024 1126H56A16 16 0 0 1 40 1110V482A16 16 0 0 1 56 466Z"/></clipPath>
       <clipPath id="holeLla"><path clip-rule="evenodd" d="M0 0H1080V1920H0Z M54 466H1026A14 14 0 0 1 1040 480V1112A14 14 0 0 1 1026 1126H54A14 14 0 0 1 40 1112V480A14 14 0 0 1 54 466Z"/></clipPath>
       <!-- LALIGA : pièces du « código secreto » (40 x 40) -->
+      <!-- PREMIER LEAGUE : éclats en zigzag (56 x 56) -->
+      <path id="ep-bolt" d="M0 0H20L33 17L27 22L56 44V56H38L23 39L29 34L0 13Z"/>
+      <path id="ep-shard" d="M0 56L20 33L15 28L41 0H56L35 25L40 30L16 56Z"/>
+      <path id="ep-fang" d="M0 0H56L28 24L36 30L0 56Z"/>
       <path id="ll-sq" d="M2 2H38V38H2Z"/>
       <path id="ll-qc" d="M2 38V2A36 36 0 0 1 38 38Z"/>
       <path id="ll-tr" d="M2 2H38L2 38Z"/>
@@ -1086,6 +1224,41 @@ html[data-skin=ucl] .sg-bar i{background:var(--prism)}
 <g class="un-shine"><rect x="-260" y="0" width="220" height="1920" transform="skewX(-20)" fill="url(#unShineG)"/></g>
       </g>
       <!-- Skin LLA (LALIGA) : pièces du code secret en grappes, qui pivotent d'un quart de tour -->
+      <g class="dec-epl">
+<g transform="translate(100 24)"><rect width="56" height="56" rx="6" fill="#04f5ff"/></g>
+<g transform="translate(160 24)"><rect width="56" height="56" rx="6" fill="#ebff00" class="ep-cyc" style="animation-delay:-10.6s"/></g>
+<g transform="translate(220 24)"><rect width="56" height="56" rx="6" fill="#00ff85" class="ep-cyc" style="animation-delay:-0.8s"/><g transform="rotate(180 28 28)"><use href="#ep-fang" fill="#37003c"/></g></g>
+<g transform="translate(280 24)"><rect width="56" height="56" rx="6" fill="#ebff00"/><g transform="rotate(0 28 28)"><use href="#ep-fang" fill="#37003c"/></g></g>
+<g transform="translate(340 24)"><rect width="56" height="56" rx="6" fill="#ebff00"/><g transform="rotate(180 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-3.2s;animation-duration:8.5s"/></g></g>
+<g transform="translate(160 84)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-8.3s"/><g transform="rotate(180 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-7.3s;animation-duration:10.9s"/></g></g>
+<g transform="translate(220 84)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-8.7s"/><g transform="rotate(270 28 28)"><use href="#ep-bolt" fill="#37003c" class="ep-turn" style="animation-delay:-5.5s;animation-duration:10.4s"/></g></g>
+<g transform="translate(280 84)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-5.3s"/></g>
+<g transform="translate(340 84)"><rect width="56" height="56" rx="6" fill="#ebff00"/><g transform="rotate(90 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
+<g transform="translate(680 24)"><rect width="56" height="56" rx="6" fill="#04f5ff"/><g transform="rotate(90 28 28)"><use href="#ep-shard" fill="#37003c"/></g></g>
+<g transform="translate(740 24)"><rect width="56" height="56" rx="6" fill="#04f5ff"/></g>
+<g transform="translate(920 24)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(270 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-2.8s;animation-duration:9.2s"/></g></g>
+<g transform="translate(280 1748)"><rect width="56" height="56" rx="6" fill="#ebff00"/></g>
+<g transform="translate(340 1748)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(0 28 28)"><use href="#ep-shard" fill="#37003c"/></g></g>
+<g transform="translate(220 1808)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-2.6s"/><g transform="rotate(0 28 28)"><use href="#ep-fang" fill="#37003c" class="ep-turn" style="animation-delay:-8.7s;animation-duration:10.0s"/></g></g>
+<g transform="translate(280 1808)"><rect width="56" height="56" rx="6" fill="#e90052"/></g>
+<g transform="translate(100 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(180 28 28)"><use href="#ep-fang" fill="#37003c" class="ep-turn" style="animation-delay:-6.9s;animation-duration:8.2s"/></g></g>
+<g transform="translate(160 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/></g>
+<g transform="translate(220 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(0 28 28)"><use href="#ep-bolt" fill="#37003c" class="ep-turn" style="animation-delay:-4.8s;animation-duration:8.9s"/></g></g>
+<g transform="translate(280 1868)"><rect width="56" height="56" rx="6" fill="#e90052"/><g transform="rotate(0 28 28)"><use href="#ep-shard" fill="#37003c"/></g></g>
+<g transform="translate(340 1868)"><rect width="56" height="56" rx="6" fill="#ebff00"/></g>
+<g transform="translate(680 1748)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-4.5s"/><g transform="rotate(180 28 28)"><use href="#ep-shard" fill="#37003c"/></g></g>
+<g transform="translate(740 1748)"><rect width="56" height="56" rx="6" fill="#e90052"/><g transform="rotate(0 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
+<g transform="translate(800 1748)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(270 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
+<g transform="translate(680 1808)"><rect width="56" height="56" rx="6" fill="#04f5ff"/><g transform="rotate(180 28 28)"><use href="#ep-fang" fill="#37003c"/></g></g>
+<g transform="translate(740 1808)"><rect width="56" height="56" rx="6" fill="#04f5ff"/><g transform="rotate(270 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
+<g transform="translate(800 1808)"><rect width="56" height="56" rx="6" fill="#00ff85"/></g>
+<g transform="translate(860 1808)"><rect width="56" height="56" rx="6" fill="#00ff85" class="ep-cyc" style="animation-delay:-2.3s"/><g transform="rotate(0 28 28)"><use href="#ep-bolt" fill="#37003c" class="ep-turn" style="animation-delay:-8.1s;animation-duration:9.9s"/></g></g>
+<g transform="translate(680 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/></g>
+<g transform="translate(740 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(180 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-0.6s;animation-duration:8.4s"/></g></g>
+<g transform="translate(860 1868)"><rect width="56" height="56" rx="6" fill="#ebff00"/><g transform="rotate(180 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
+<g transform="translate(920 1868)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-11.4s"/><g transform="rotate(180 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
+<g transform="translate(980 1868)"><rect width="56" height="56" rx="6" fill="#00ff85" class="ep-cyc" style="animation-delay:-10.3s"/><g transform="rotate(270 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-0.1s;animation-duration:8.4s"/></g></g>
+      </g>
       <g class="dec-lla">
 <g transform="translate(40 20) scale(1.150)"><g transform="rotate(270 20 20)"><use href="#ll-half" style="fill:var(--p1)"/></g></g>
 <g transform="translate(132 20) scale(1.150)"><g transform="rotate(90 20 20)"><use href="#ll-tr" style="fill:var(--p1)"/></g></g>
@@ -1362,6 +1535,9 @@ const THEMES = {
   // MAROC : skin "mar" (rouge profond, vert de l'étoile, laiton, zellige) — prioritaire dès que le Maroc joue
   maroc:     {label:"Maroc (rouge / vert / zellige)", skin:"mar", p1:"#c1272d", p2:"#0f9a52",
               nav:"#6a0e17",navm:"#8a1520",navd:"#4f0910",acc:"#d9a54a",acc2:"#0f9a52",red:"#c1272d",bg:"#3d070d"},
+  // PREMIER LEAGUE : skin "epl" (identité DesignStudio 2016 : violet, aplats vert / cyan / rose, éclats de la crinière)
+  premier:   {label:"Premier League (violet / vert / cyan)", skin:"epl", p1:"#00ff85", p2:"#04f5ff",
+              nav:"#37003c",navm:"#4b0a52",navd:"#240028",acc:"#00ff85",acc2:"#04f5ff",red:"#e90052",bg:"#2a002e"},
   nations:   {label:"Ligue des nations (drapeaux / ardoise)", skin:"unl", p1:"#e2453d", p2:"#f6c443",
               nav:"#353a5c",navm:"#454b70",navd:"#262a45",acc:"#f6c443",acc2:"#e2453d",red:"#e2453d",bg:"#2b2f4d"},
   laliga:    {label:"LaLiga (corail / nuit)", skin:"lla", p1:"#ff4b44", p2:"#00d6d6",
@@ -1369,7 +1545,7 @@ const THEMES = {
 };
 const THEME_ORDER = Object.keys(THEMES);
 const CLUB_THEME = {85:"psg",541:"real",50:"city",497:"roma"};          // IDs API-Football
-const LEAGUE_THEME = {2:"ldc",3:"europa",848:"conference",61:"ligue1",62:"ligue2",140:"laliga",5:"nations"};
+const LEAGUE_THEME = {39:"premier",2:"ldc",3:"europa",848:"conference",61:"ligue1",62:"ligue2",140:"laliga",5:"nations"};
 const TOP = [2,3,848,1,4,5,32,39,140,135,78,61,62,66,45,143,137,81,94,88];
 
 const API = "https://v3.football.api-sports.io/";
@@ -2005,7 +2181,7 @@ function setStatus(){
 function startDemo(){
   const T=id=>"https://media.api-sports.io/football/teams/"+id+".png";
   // La démo prend la compétition du thème choisi (ex. ?demo=1&theme=laliga → Séville - Real Madrid en LaLiga)
-  const DL={laliga:[140,"La Liga","Regular Season - 12",{id:536,name:"Sevilla",c:"ffffff"}],ligue1:[61,"Ligue 1","Regular Season - 12",{id:85,name:"Paris Saint Germain",c:"0a1a4a"}],ligue2:[62,"Ligue 2","Regular Season - 14",{id:1063,name:"Saint Etienne",c:"009a44"}],europa:[3,"UEFA Europa League","League Stage - 4",null],conference:[848,"UEFA Europa Conference League","League Stage - 3",null],maroc:[6,"Africa Cup of Nations","Group Stage - 1",{id:31,name:"Morocco",c:"c1272d"},{id:1504,name:"Niger",c:"f77f00"}],nations:[5,"UEFA Nations League","League A - 5",{id:2,name:"France",c:"1d3a8a"},{id:9,name:"Spain",c:"c60b1e"}]}[manualTheme]||[2,"UEFA Champions League","League Stage - 4",null];
+  const DL={premier:[39,"Premier League","Regular Season - 13",{id:42,name:"Arsenal",c:"ef0107"},{id:50,name:"Manchester City",c:"6cabdd"}],laliga:[140,"La Liga","Regular Season - 12",{id:536,name:"Sevilla",c:"ffffff"}],ligue1:[61,"Ligue 1","Regular Season - 12",{id:85,name:"Paris Saint Germain",c:"0a1a4a"}],ligue2:[62,"Ligue 2","Regular Season - 14",{id:1063,name:"Saint Etienne",c:"009a44"}],europa:[3,"UEFA Europa League","League Stage - 4",null],conference:[848,"UEFA Europa Conference League","League Stage - 3",null],maroc:[6,"Africa Cup of Nations","Group Stage - 1",{id:31,name:"Morocco",c:"c1272d"},{id:1504,name:"Niger",c:"f77f00"}],nations:[5,"UEFA Nations League","League A - 5",{id:2,name:"France",c:"1d3a8a"},{id:9,name:"Spain",c:"c60b1e"}]}[manualTheme]||[2,"UEFA Champions League","League Stage - 4",null];
   const H=DL[3]?{id:DL[3].id,name:DL[3].name,logo:T(DL[3].id)}:{id:497,name:"AS Roma",logo:T(497)}, A=DL[4]?{id:DL[4].id,name:DL[4].name,logo:T(DL[4].id)}:{id:541,name:"Real Madrid",logo:T(541)};
   const xi=arr=>arr.map((p,i)=>({player:{id:i+1,name:p[0],number:p[1],pos:p[2],grid:p[3]}}));
   const lineups=[
