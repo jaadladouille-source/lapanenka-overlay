@@ -486,7 +486,7 @@ const stat=(e,n)=>{const x=(e.stats||[]).find(s=>s.name===n);return x?Number(x.v
 function ymd(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");}
 function evStatus(ev){
   const t=ev.status?.type||{}, st=t.state;
-  if(st==="pre") return {txt:new Date(ev.date).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h"),live:false,pre:true};
+  if(st==="pre") return {txt:new Date(ev.date).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h").replace(/^/,"Coup d'envoi "),live:false,pre:true};
   if(st==="post") return {txt:"Fin",live:false};
   if(/HALF/i.test(t.name||"")||t.shortDetail==="HT") return {txt:"Mi-temps",live:false};
   return {txt:ev.status.displayClock||"Live",live:true};
@@ -501,9 +501,9 @@ function renderMatch(){
   if(!ev){ bug.classList.remove("on"); if(SCENE==="mitemps"&&!$("mt").innerHTML) $("mt").innerHTML='<div class="tm"></div><div class="mid"><div class="st">Pas de match aujourd\'hui</div></div><div class="tm"></div>'; return; }
   const [h,a]=sides(ev), S=evStatus(ev);
   if(!titre && (SCENE==="resume"||SCENE==="mitemps")) $("title").textContent=tname(h.team)+" - "+tname(a.team);
-  const sc=S.pre?'<i>vs</i>':'<b>'+esc(h.score)+'</b><i>-</i><b>'+esc(a.score)+'</b>';
+  const sc='<b>'+esc(S.pre?0:h.score)+'</b><i>-</i><b>'+esc(S.pre?0:a.score)+'</b>';
   if(SCENE!=="mitemps" && SCENE!=="pause"){
-    bug.innerHTML='<img src="'+logo(h.team)+'" alt=""><span class="s">'+(S.pre?"VS":esc(h.score)+"-"+esc(a.score))+'</span><img src="'+logo(a.team)+'" alt=""><span class="st'+(S.live?" live":"")+'">'+esc(S.txt)+'</span>';
+    bug.innerHTML='<img src="'+logo(h.team)+'" alt=""><span class="s">'+(S.pre?"0-0":esc(h.score)+"-"+esc(a.score))+'</span><img src="'+logo(a.team)+'" alt=""><span class="st'+(S.live?" live":"")+'">'+esc(S.txt)+'</span>';
     bug.classList.add("on");
   }
   if(SCENE==="mitemps"){
