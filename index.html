@@ -729,25 +729,26 @@ html[data-skin=lla] .sbox{border-radius:14px;background:var(--nav)}
 html[data-skin=lla] .sbox button.pri{background:var(--co);color:#fff}
 
 /* =====================================================================
-   SKIN EPL — PREMIER LEAGUE (identité DesignStudio 2016, habillage TV Premier Sans)
-   Violet profond #37003C en base, et des aplats vifs qui se répondent :
-   vert #00FF85, cyan #04F5FF, rose #E90052 (le rose = le direct, les alertes).
-   Typo : la Premier Sans est géométrique, ronde, très grasse, « a » à deux étages
-   et « g » ouvert : Figtree, gratuite, a la même construction.
-   Motif : les éclats en zigzag de la crinière, posés en tuiles de couleur (comme
-   les affiches de lancement), qui pivotent et changent de couleur. Dégradé cyan → vert
-   des bandeaux TV. Pas de reprise du lion : le logo de l'API reste à sa place.
+   SKIN EPL — PREMIER LEAGUE (refonte Nomad 2023, « More than a game »)
+   Toile BLANCHE, cartes violet #37003C, et la crinière du lion devenue motif :
+   de grandes bandes diagonales à crans (les éclats), XXL, remplies des trois familles
+   de dégradés kaléidoscopiques : citron → vert, ciel → violet, orange → rose → violet.
+   Les bandes avancent en continu le long de leur diagonale pendant le live.
+   Écussons cerclés de blanc (un seul contour pour tous les clubs, comme Nomad).
+   Typo : Premier Sans réduite à deux graisses ; Figtree (gratuite) en 800 et 500.
+   Pas de reprise du lion : le logo de l'API reste à sa place.
    ===================================================================== */
 html[data-skin=epl]{
   --pp:#37003c; --gr:#00ff85; --cy:#04f5ff; --pk:#e90052; --yl:#ebff00; --pw:#ffffff;
-  --grad:linear-gradient(90deg,#04f5ff,#00ff85);
+  --grad:linear-gradient(100deg,#ebff00,#00ff85);
+  --g2:linear-gradient(100deg,#04f5ff,#963cff); --g3:linear-gradient(100deg,#ff8a00,#e90052 55%,#963cff);
   --cream:#ffffff; --muted:rgba(255,255,255,.62); --line:rgba(255,255,255,.1); --tile:rgba(255,255,255,.07);
   --anton:"Figtree","Arial",sans-serif; --cond:"Figtree","Arial",sans-serif; --ui:"Figtree",system-ui,sans-serif;
 }
-html[data-skin=epl] :is(.digits,.vs,#clock,.wm b,.sv,.pl b,.ev .m,.mc .s,.rc-s,.tsc,.g-score,.sbox h2,.trow .tt,.sg-top b,#banner .b1,.g-word,.g-scorer){font-weight:900;letter-spacing:-.02em}
+html[data-skin=epl] :is(.digits,.vs,#clock,.wm b,.sv,.pl b,.ev .m,.mc .s,.rc-s,.tsc,.g-score,.sbox h2,.trow .tt,.sg-top b,#banner .b1,.g-word,.g-scorer){font-weight:800;letter-spacing:-.03em}
 html[data-skin=epl] :is(.pill,#leagueName,.host b,#tabTitle,#ltSub .s1,#banner .b2,.g-team,.tk-txt b,.var-ic,#banner .bcr,.tname,.tk-item,.mc .n,.rc-t span,.pl span,.ev .t){font-weight:800;letter-spacing:-.01em}
 html[data-skin=epl] :is(.tname,#banner .b2,.g-team,#tabTitle,.tk-item){text-transform:none}
-html[data-skin=epl] :is(.over,#round,.scorers,.host span,.lt-r,.tk-txt small,.sl span,.lu-head small,.ev .t small,.mc .mm,.rc-ctx,#banner .b0,.g-meta,.tk-promo,.tmin,.empty){font-weight:600}
+html[data-skin=epl] :is(.over,#round,.scorers,.host span,.lt-r,.tk-txt small,.sl span,.lu-head small,.ev .t small,.mc .mm,.rc-ctx,#banner .b0,.g-meta,.tk-promo,.tmin,.empty){font-weight:500}
 
 /* Étiquettes : pilules bien rondes */
 html[data-skin=epl] .pill{border-radius:999px;font-size:19px;padding:9px 18px}
@@ -756,8 +757,13 @@ html[data-skin=epl] .pill.white{background:#fff;color:var(--pp)}
 html[data-skin=epl] #livePill.red{background:var(--pk);color:#fff}
 
 /* Panneaux : violet, bandeau dégradé cyan → vert */
-html[data-skin=epl] .panel{border-radius:20px;background:var(--nav);box-shadow:none;transition:none}
-html[data-skin=epl] .panel::before{height:8px;background:var(--grad)}
+html[data-skin=epl] .panel{border-radius:22px;background:var(--nav);box-shadow:0 14px 34px rgba(55,0,60,.28);transition:none;overflow:hidden}
+/* l'éclat de crinière en coin de carte, qui glisse */
+html[data-skin=epl] .panel::after{content:"";position:absolute;right:-48px;bottom:-30px;width:160px;height:84px;pointer-events:none;background:var(--g2);opacity:.9;
+  clip-path:polygon(38% 0,62% 0,57% 30%,88% 30%,80% 62%,100% 62%,92% 100%,62% 100%,70% 68%,40% 68%,47% 36%,24% 36%);animation:eplSlide 7s ease-in-out infinite}
+html[data-skin=epl] #info.panel::after,html[data-skin=epl] .panel:nth-of-type(2)::after{background:var(--g3)}
+@keyframes eplSlide{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,8px)}}
+html[data-skin=epl] .panel::before{height:0}
 
 /* Tableau de score */
 html[data-skin=epl] #score{padding-top:24px}
@@ -765,8 +771,8 @@ html[data-skin=epl] .lg{width:auto;height:50px;border-radius:12px;background:#ff
 html[data-skin=epl] .lg img{width:auto;height:38px}
 html[data-skin=epl] #leagueName{font-size:24px}
 html[data-skin=epl] #round{font-size:18px}
-html[data-skin=epl] .crest{width:112px;height:112px;border-radius:50%;padding:14px;background:#fff;box-shadow:0 0 0 5px var(--home)}
-html[data-skin=epl] .team.away .crest{box-shadow:0 0 0 5px var(--away)}
+html[data-skin=epl] .crest{width:116px;height:116px;border-radius:50%;padding:16px;background:#fff;box-shadow:0 0 0 6px #fff,0 0 0 11px var(--home)}
+html[data-skin=epl] .team.away .crest{box-shadow:0 0 0 6px #fff,0 0 0 11px var(--away)}
 html[data-skin=epl] .tname{font-size:36px;padding-bottom:14px}
 html[data-skin=epl] .tname::after{left:38%;right:38%;height:7px;border-radius:4px}
 html[data-skin=epl] .digits{gap:8px;font-size:130px;height:140px;color:#fff}
@@ -783,15 +789,15 @@ html[data-skin=epl] .scorers{font-size:17px}
 html[data-skin=epl] .cam-ph{border-radius:14px;background:repeating-linear-gradient(-40deg,#42004a 0 24px,#3a0041 24px 48px)}
 html[data-skin=epl] .cam-border{inset:-10px;border:0;border-radius:24px;transition:none;
   background:
-    linear-gradient(135deg,var(--cy) 0 50%,transparent 50%) left top/60px 60px no-repeat,
-    linear-gradient(225deg,var(--gr) 0 50%,transparent 50%) right top/60px 60px no-repeat,
-    linear-gradient(45deg,var(--pk) 0 50%,transparent 50%) left bottom/60px 60px no-repeat,
-    linear-gradient(315deg,var(--yl) 0 50%,transparent 50%) right bottom/60px 60px no-repeat}
-html[data-skin=epl] .cam-border::after{content:"";position:absolute;inset:10px;border-radius:14px;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+    linear-gradient(135deg,#ebff00,#00ff85 50%,transparent 50%) left top/70px 70px no-repeat,
+    linear-gradient(225deg,#04f5ff,#963cff 50%,transparent 50%) right top/70px 70px no-repeat,
+    linear-gradient(45deg,#ff8a00,#e90052 50%,transparent 50%) left bottom/70px 70px no-repeat,
+    linear-gradient(315deg,#963cff,#04f5ff 50%,transparent 50%) right bottom/70px 70px no-repeat}
+html[data-skin=epl] .cam-border::after{content:"";position:absolute;inset:10px;border-radius:14px;box-shadow:0 0 0 3px #37003c}
 html[data-skin=epl] #goal.show ~ #cam .cam-border{background:var(--gcol)}
 
 /* Bandeau identité + objectif abonnés */
-html[data-skin=epl] .lt{border-radius:18px}
+html[data-skin=epl] .lt{border-radius:20px;box-shadow:0 12px 28px rgba(55,0,60,.25)}
 html[data-skin=epl] #ltId,html[data-skin=epl] #ltToast{background:var(--nav);box-shadow:none}
 html[data-skin=epl] .wm{border-radius:12px;background:var(--grad);box-shadow:none}
 html[data-skin=epl] .wm b{color:var(--pp)}
@@ -824,15 +830,16 @@ html[data-skin=epl] .rc-s{display:flex;align-items:center;gap:22px;font-size:140
 html[data-skin=epl] .rc-s i{font-size:0;width:30px;height:30px;border-radius:50%;background:var(--grad)}
 html[data-skin=epl] .rc-t span{font-size:28px}
 /* Moments clés : page rose, comme la page magazine du lancement */
-html[data-skin=epl] #banner{background:var(--pk)}
+html[data-skin=epl] #banner{background:var(--g3)}
 html[data-skin=epl] #banner::before{width:14px;background:var(--grad)}
+html[data-skin=epl] .sg-bar i,html[data-skin=epl] #sgFill{background:var(--grad)!important}
 html[data-skin=epl] #banner .b0{color:rgba(255,255,255,.8)}
 html[data-skin=epl] #banner .b1{font-size:112px;color:#fff;line-height:.92}
 html[data-skin=epl] #banner .b2{color:var(--pp);font-size:32px}
 html[data-skin=epl] #banner .bcr{color:#fff}
 
 /* Bandeau défilant */
-html[data-skin=epl] #ticker{border-radius:18px;background:var(--nav);box-shadow:none}
+html[data-skin=epl] #ticker{border-radius:20px;background:var(--nav);box-shadow:0 12px 28px rgba(55,0,60,.25)}
 html[data-skin=epl] #tkLabel{background:var(--grad);color:var(--pp);border-radius:999px}
 html[data-skin=epl] .tk-view{box-shadow:none}
 html[data-skin=epl] .tk-item{font-size:24px;border-right-color:rgba(255,255,255,.1)}
@@ -849,14 +856,13 @@ html[data-skin=epl] .g-scorer{font-size:120px;line-height:.95}
 html[data-skin=epl] .g-team{font-size:26px}
 html[data-skin=epl] .g-score i{color:var(--gr)}
 
-/* Fond : violet + tuiles d'éclats qui pivotent et changent de couleur */
+/* Fond : toile blanche + grandes bandes de crinière qui avancent le long de leur diagonale */
 html[data-skin=epl] #bgLayer .dec-epl{display:inline}
 html[data-skin=epl] #bgLayer .holeg{clip-path:url(#holeLla)}
-@keyframes eplTurn{0%,22%{transform:rotate(0)}25%,47%{transform:rotate(90deg)}50%,72%{transform:rotate(180deg)}75%,97%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
-@keyframes eplCyc{0%,20%{fill:#00ff85}25%,45%{fill:#04f5ff}50%,70%{fill:#e90052}75%,95%{fill:#ebff00}100%{fill:#00ff85}}
-html[data-skin=epl] #bgLayer .ep-turn{transform-box:fill-box;transform-origin:center;animation:eplTurn 9s cubic-bezier(.7,0,.2,1) infinite}
-html[data-skin=epl] #bgLayer .ep-cyc{animation:eplCyc 12s steps(1) infinite}
-@media (prefers-reduced-motion:reduce){html[data-skin=epl] :is(#bgLayer .ep-turn,#bgLayer .ep-cyc,.g-word){animation:none}}
+html[data-skin=epl] #bgLayer .ep-run{animation:eplRun var(--d,14s) linear infinite}
+@keyframes eplRun{to{transform:translate(90px,120px)}}
+html[data-skin=epl] #bgLayer .ep-run.rev{animation-direction:reverse}
+@media (prefers-reduced-motion:reduce){html[data-skin=epl] :is(#bgLayer .ep-run,.g-word,.panel::after){animation:none}}
 
 /* Réglages */
 html[data-skin=epl] .sbox{border-radius:20px;background:var(--nav)}
@@ -1225,39 +1231,14 @@ html[data-skin=ucl] .sg-bar i{background:var(--prism)}
       </g>
       <!-- Skin LLA (LALIGA) : pièces du code secret en grappes, qui pivotent d'un quart de tour -->
       <g class="dec-epl">
-<g transform="translate(100 24)"><rect width="56" height="56" rx="6" fill="#04f5ff"/></g>
-<g transform="translate(160 24)"><rect width="56" height="56" rx="6" fill="#ebff00" class="ep-cyc" style="animation-delay:-10.6s"/></g>
-<g transform="translate(220 24)"><rect width="56" height="56" rx="6" fill="#00ff85" class="ep-cyc" style="animation-delay:-0.8s"/><g transform="rotate(180 28 28)"><use href="#ep-fang" fill="#37003c"/></g></g>
-<g transform="translate(280 24)"><rect width="56" height="56" rx="6" fill="#ebff00"/><g transform="rotate(0 28 28)"><use href="#ep-fang" fill="#37003c"/></g></g>
-<g transform="translate(340 24)"><rect width="56" height="56" rx="6" fill="#ebff00"/><g transform="rotate(180 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-3.2s;animation-duration:8.5s"/></g></g>
-<g transform="translate(160 84)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-8.3s"/><g transform="rotate(180 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-7.3s;animation-duration:10.9s"/></g></g>
-<g transform="translate(220 84)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-8.7s"/><g transform="rotate(270 28 28)"><use href="#ep-bolt" fill="#37003c" class="ep-turn" style="animation-delay:-5.5s;animation-duration:10.4s"/></g></g>
-<g transform="translate(280 84)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-5.3s"/></g>
-<g transform="translate(340 84)"><rect width="56" height="56" rx="6" fill="#ebff00"/><g transform="rotate(90 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
-<g transform="translate(680 24)"><rect width="56" height="56" rx="6" fill="#04f5ff"/><g transform="rotate(90 28 28)"><use href="#ep-shard" fill="#37003c"/></g></g>
-<g transform="translate(740 24)"><rect width="56" height="56" rx="6" fill="#04f5ff"/></g>
-<g transform="translate(920 24)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(270 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-2.8s;animation-duration:9.2s"/></g></g>
-<g transform="translate(280 1748)"><rect width="56" height="56" rx="6" fill="#ebff00"/></g>
-<g transform="translate(340 1748)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(0 28 28)"><use href="#ep-shard" fill="#37003c"/></g></g>
-<g transform="translate(220 1808)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-2.6s"/><g transform="rotate(0 28 28)"><use href="#ep-fang" fill="#37003c" class="ep-turn" style="animation-delay:-8.7s;animation-duration:10.0s"/></g></g>
-<g transform="translate(280 1808)"><rect width="56" height="56" rx="6" fill="#e90052"/></g>
-<g transform="translate(100 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(180 28 28)"><use href="#ep-fang" fill="#37003c" class="ep-turn" style="animation-delay:-6.9s;animation-duration:8.2s"/></g></g>
-<g transform="translate(160 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/></g>
-<g transform="translate(220 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(0 28 28)"><use href="#ep-bolt" fill="#37003c" class="ep-turn" style="animation-delay:-4.8s;animation-duration:8.9s"/></g></g>
-<g transform="translate(280 1868)"><rect width="56" height="56" rx="6" fill="#e90052"/><g transform="rotate(0 28 28)"><use href="#ep-shard" fill="#37003c"/></g></g>
-<g transform="translate(340 1868)"><rect width="56" height="56" rx="6" fill="#ebff00"/></g>
-<g transform="translate(680 1748)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-4.5s"/><g transform="rotate(180 28 28)"><use href="#ep-shard" fill="#37003c"/></g></g>
-<g transform="translate(740 1748)"><rect width="56" height="56" rx="6" fill="#e90052"/><g transform="rotate(0 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
-<g transform="translate(800 1748)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(270 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
-<g transform="translate(680 1808)"><rect width="56" height="56" rx="6" fill="#04f5ff"/><g transform="rotate(180 28 28)"><use href="#ep-fang" fill="#37003c"/></g></g>
-<g transform="translate(740 1808)"><rect width="56" height="56" rx="6" fill="#04f5ff"/><g transform="rotate(270 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
-<g transform="translate(800 1808)"><rect width="56" height="56" rx="6" fill="#00ff85"/></g>
-<g transform="translate(860 1808)"><rect width="56" height="56" rx="6" fill="#00ff85" class="ep-cyc" style="animation-delay:-2.3s"/><g transform="rotate(0 28 28)"><use href="#ep-bolt" fill="#37003c" class="ep-turn" style="animation-delay:-8.1s;animation-duration:9.9s"/></g></g>
-<g transform="translate(680 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/></g>
-<g transform="translate(740 1868)"><rect width="56" height="56" rx="6" fill="#00ff85"/><g transform="rotate(180 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-0.6s;animation-duration:8.4s"/></g></g>
-<g transform="translate(860 1868)"><rect width="56" height="56" rx="6" fill="#ebff00"/><g transform="rotate(180 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
-<g transform="translate(920 1868)"><rect width="56" height="56" rx="6" fill="#04f5ff" class="ep-cyc" style="animation-delay:-11.4s"/><g transform="rotate(180 28 28)"><use href="#ep-bolt" fill="#37003c"/></g></g>
-<g transform="translate(980 1868)"><rect width="56" height="56" rx="6" fill="#00ff85" class="ep-cyc" style="animation-delay:-10.3s"/><g transform="rotate(270 28 28)"><use href="#ep-shard" fill="#37003c" class="ep-turn" style="animation-delay:-0.1s;animation-duration:8.4s"/></g></g>
+        <defs><linearGradient id="epA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ebff00"/><stop offset="1" stop-color="#00ff85"/></linearGradient>
+        <linearGradient id="epB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04f5ff"/><stop offset="1" stop-color="#963cff"/></linearGradient>
+        <linearGradient id="epC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a00"/><stop offset=".55" stop-color="#e90052"/><stop offset="1" stop-color="#963cff"/></linearGradient></defs>
+        <g class="ep-run " style="--d:13s"><path d="M-560 -480 L-410 -360 L-470 -360 L-470 -360 L-320 -240 L-380 -240 L-380 -240 L-230 -120 L-290 -120 L-290 -120 L-140 0 L-200 0 L-200 0 L-50 120 L-110 120 L-110 120 L40 240 L-20 240 L-20 240 L130 360 L70 360 L70 360 L220 480 L160 480 L160 480 L310 600 L250 600 L250 600 L400 720 L340 720 L340 720 L490 840 L430 840 L430 840 L580 960 L520 960 L520 960 L670 1080 L610 1080 L610 1080 L760 1200 L700 1200 L700 1200 L850 1320 L790 1320 L790 1320 L940 1440 L880 1440 L880 1440 L1030 1560 L970 1560 L970 1560 L1120 1680 L1060 1680 L1060 1680 L1210 1800 L1150 1800 L1150 1800 L1300 1920 L1240 1920 L1240 1920 L1390 2040 L1330 2040 L1330 2040 L1480 2160 L1420 2160 L1420 2160 L1570 2280 L1510 2280 L1680 2280 L1740 2280 L1590 2160 L1590 2160 L1650 2160 L1500 2040 L1500 2040 L1560 2040 L1410 1920 L1410 1920 L1470 1920 L1320 1800 L1320 1800 L1380 1800 L1230 1680 L1230 1680 L1290 1680 L1140 1560 L1140 1560 L1200 1560 L1050 1440 L1050 1440 L1110 1440 L960 1320 L960 1320 L1020 1320 L870 1200 L870 1200 L930 1200 L780 1080 L780 1080 L840 1080 L690 960 L690 960 L750 960 L600 840 L600 840 L660 840 L510 720 L510 720 L570 720 L420 600 L420 600 L480 600 L330 480 L330 480 L390 480 L240 360 L240 360 L300 360 L150 240 L150 240 L210 240 L60 120 L60 120 L120 120 L-30 0 L-30 0 L30 0 L-120 -120 L-120 -120 L-60 -120 L-210 -240 L-210 -240 L-150 -240 L-300 -360 L-300 -360 L-240 -360 L-390 -480Z" fill="url(#epA)"/></g>
+        <g class="ep-run rev" style="--d:17s"><path d="M-260 -480 L-110 -360 L-170 -360 L-170 -360 L-20 -240 L-80 -240 L-80 -240 L70 -120 L10 -120 L10 -120 L160 0 L100 0 L100 0 L250 120 L190 120 L190 120 L340 240 L280 240 L280 240 L430 360 L370 360 L370 360 L520 480 L460 480 L460 480 L610 600 L550 600 L550 600 L700 720 L640 720 L640 720 L790 840 L730 840 L730 840 L880 960 L820 960 L820 960 L970 1080 L910 1080 L910 1080 L1060 1200 L1000 1200 L1000 1200 L1150 1320 L1090 1320 L1090 1320 L1240 1440 L1180 1440 L1180 1440 L1330 1560 L1270 1560 L1270 1560 L1420 1680 L1360 1680 L1360 1680 L1510 1800 L1450 1800 L1450 1800 L1600 1920 L1540 1920 L1540 1920 L1690 2040 L1630 2040 L1630 2040 L1780 2160 L1720 2160 L1720 2160 L1870 2280 L1810 2280 L1920 2280 L1980 2280 L1830 2160 L1830 2160 L1890 2160 L1740 2040 L1740 2040 L1800 2040 L1650 1920 L1650 1920 L1710 1920 L1560 1800 L1560 1800 L1620 1800 L1470 1680 L1470 1680 L1530 1680 L1380 1560 L1380 1560 L1440 1560 L1290 1440 L1290 1440 L1350 1440 L1200 1320 L1200 1320 L1260 1320 L1110 1200 L1110 1200 L1170 1200 L1020 1080 L1020 1080 L1080 1080 L930 960 L930 960 L990 960 L840 840 L840 840 L900 840 L750 720 L750 720 L810 720 L660 600 L660 600 L720 600 L570 480 L570 480 L630 480 L480 360 L480 360 L540 360 L390 240 L390 240 L450 240 L300 120 L300 120 L360 120 L210 0 L210 0 L270 0 L120 -120 L120 -120 L180 -120 L30 -240 L30 -240 L90 -240 L-60 -360 L-60 -360 L0 -360 L-150 -480Z" fill="#963cff"/></g>
+        <g class="ep-run " style="--d:15s"><path d="M80 -480 L230 -360 L170 -360 L170 -360 L320 -240 L260 -240 L260 -240 L410 -120 L350 -120 L350 -120 L500 0 L440 0 L440 0 L590 120 L530 120 L530 120 L680 240 L620 240 L620 240 L770 360 L710 360 L710 360 L860 480 L800 480 L800 480 L950 600 L890 600 L890 600 L1040 720 L980 720 L980 720 L1130 840 L1070 840 L1070 840 L1220 960 L1160 960 L1160 960 L1310 1080 L1250 1080 L1250 1080 L1400 1200 L1340 1200 L1340 1200 L1490 1320 L1430 1320 L1430 1320 L1580 1440 L1520 1440 L1520 1440 L1670 1560 L1610 1560 L1610 1560 L1760 1680 L1700 1680 L1700 1680 L1850 1800 L1790 1800 L1790 1800 L1940 1920 L1880 1920 L1880 1920 L2030 2040 L1970 2040 L1970 2040 L2120 2160 L2060 2160 L2060 2160 L2210 2280 L2150 2280 L2240 2280 L2300 2280 L2150 2160 L2150 2160 L2210 2160 L2060 2040 L2060 2040 L2120 2040 L1970 1920 L1970 1920 L2030 1920 L1880 1800 L1880 1800 L1940 1800 L1790 1680 L1790 1680 L1850 1680 L1700 1560 L1700 1560 L1760 1560 L1610 1440 L1610 1440 L1670 1440 L1520 1320 L1520 1320 L1580 1320 L1430 1200 L1430 1200 L1490 1200 L1340 1080 L1340 1080 L1400 1080 L1250 960 L1250 960 L1310 960 L1160 840 L1160 840 L1220 840 L1070 720 L1070 720 L1130 720 L980 600 L980 600 L1040 600 L890 480 L890 480 L950 480 L800 360 L800 360 L860 360 L710 240 L710 240 L770 240 L620 120 L620 120 L680 120 L530 0 L530 0 L590 0 L440 -120 L440 -120 L500 -120 L350 -240 L350 -240 L410 -240 L260 -360 L260 -360 L320 -360 L170 -480Z" fill="url(#epB)"/></g>
+        <g class="ep-run rev" style="--d:19s"><path d="M-1060 -480 L-910 -360 L-970 -360 L-970 -360 L-820 -240 L-880 -240 L-880 -240 L-730 -120 L-790 -120 L-790 -120 L-640 0 L-700 0 L-700 0 L-550 120 L-610 120 L-610 120 L-460 240 L-520 240 L-520 240 L-370 360 L-430 360 L-430 360 L-280 480 L-340 480 L-340 480 L-190 600 L-250 600 L-250 600 L-100 720 L-160 720 L-160 720 L-10 840 L-70 840 L-70 840 L80 960 L20 960 L20 960 L170 1080 L110 1080 L110 1080 L260 1200 L200 1200 L200 1200 L350 1320 L290 1320 L290 1320 L440 1440 L380 1440 L380 1440 L530 1560 L470 1560 L470 1560 L620 1680 L560 1680 L560 1680 L710 1800 L650 1800 L650 1800 L800 1920 L740 1920 L740 1920 L890 2040 L830 2040 L830 2040 L980 2160 L920 2160 L920 2160 L1070 2280 L1010 2280 L1160 2280 L1220 2280 L1070 2160 L1070 2160 L1130 2160 L980 2040 L980 2040 L1040 2040 L890 1920 L890 1920 L950 1920 L800 1800 L800 1800 L860 1800 L710 1680 L710 1680 L770 1680 L620 1560 L620 1560 L680 1560 L530 1440 L530 1440 L590 1440 L440 1320 L440 1320 L500 1320 L350 1200 L350 1200 L410 1200 L260 1080 L260 1080 L320 1080 L170 960 L170 960 L230 960 L80 840 L80 840 L140 840 L-10 720 L-10 720 L50 720 L-100 600 L-100 600 L-40 600 L-190 480 L-190 480 L-130 480 L-280 360 L-280 360 L-220 360 L-370 240 L-370 240 L-310 240 L-460 120 L-460 120 L-400 120 L-550 0 L-550 0 L-490 0 L-640 -120 L-640 -120 L-580 -120 L-730 -240 L-730 -240 L-670 -240 L-820 -360 L-820 -360 L-760 -360 L-910 -480Z" fill="url(#epC)"/></g>
+        <g class="ep-run rev" style="--d:21s"><path d="M330 -480 L480 -360 L420 -360 L420 -360 L570 -240 L510 -240 L510 -240 L660 -120 L600 -120 L600 -120 L750 0 L690 0 L690 0 L840 120 L780 120 L780 120 L930 240 L870 240 L870 240 L1020 360 L960 360 L960 360 L1110 480 L1050 480 L1050 480 L1200 600 L1140 600 L1140 600 L1290 720 L1230 720 L1230 720 L1380 840 L1320 840 L1320 840 L1470 960 L1410 960 L1410 960 L1560 1080 L1500 1080 L1500 1080 L1650 1200 L1590 1200 L1590 1200 L1740 1320 L1680 1320 L1680 1320 L1830 1440 L1770 1440 L1770 1440 L1920 1560 L1860 1560 L1860 1560 L2010 1680 L1950 1680 L1950 1680 L2100 1800 L2040 1800 L2040 1800 L2190 1920 L2130 1920 L2130 1920 L2280 2040 L2220 2040 L2220 2040 L2370 2160 L2310 2160 L2310 2160 L2460 2280 L2400 2280 L2470 2280 L2530 2280 L2380 2160 L2380 2160 L2440 2160 L2290 2040 L2290 2040 L2350 2040 L2200 1920 L2200 1920 L2260 1920 L2110 1800 L2110 1800 L2170 1800 L2020 1680 L2020 1680 L2080 1680 L1930 1560 L1930 1560 L1990 1560 L1840 1440 L1840 1440 L1900 1440 L1750 1320 L1750 1320 L1810 1320 L1660 1200 L1660 1200 L1720 1200 L1570 1080 L1570 1080 L1630 1080 L1480 960 L1480 960 L1540 960 L1390 840 L1390 840 L1450 840 L1300 720 L1300 720 L1360 720 L1210 600 L1210 600 L1270 600 L1120 480 L1120 480 L1180 480 L1030 360 L1030 360 L1090 360 L940 240 L940 240 L1000 240 L850 120 L850 120 L910 120 L760 0 L760 0 L820 0 L670 -120 L670 -120 L730 -120 L580 -240 L580 -240 L640 -240 L490 -360 L490 -360 L550 -360 L400 -480Z" fill="url(#epA)"/></g>
       </g>
       <g class="dec-lla">
 <g transform="translate(40 20) scale(1.150)"><g transform="rotate(270 20 20)"><use href="#ll-half" style="fill:var(--p1)"/></g></g>
@@ -1537,7 +1518,7 @@ const THEMES = {
               nav:"#6a0e17",navm:"#8a1520",navd:"#4f0910",acc:"#d9a54a",acc2:"#0f9a52",red:"#c1272d",bg:"#3d070d"},
   // PREMIER LEAGUE : skin "epl" (identité DesignStudio 2016 : violet, aplats vert / cyan / rose, éclats de la crinière)
   premier:   {label:"Premier League (violet / vert / cyan)", skin:"epl", p1:"#00ff85", p2:"#04f5ff",
-              nav:"#37003c",navm:"#4b0a52",navd:"#240028",acc:"#00ff85",acc2:"#04f5ff",red:"#e90052",bg:"#2a002e"},
+              nav:"#37003c",navm:"#4b0a52",navd:"#240028",acc:"#00ff85",acc2:"#04f5ff",red:"#e90052",bg:"#ffffff"},
   nations:   {label:"Ligue des nations (drapeaux / ardoise)", skin:"unl", p1:"#e2453d", p2:"#f6c443",
               nav:"#353a5c",navm:"#454b70",navd:"#262a45",acc:"#f6c443",acc2:"#e2453d",red:"#e2453d",bg:"#2b2f4d"},
   laliga:    {label:"LaLiga (corail / nuit)", skin:"lla", p1:"#ff4b44", p2:"#00d6d6",
