@@ -6,13 +6,14 @@
 <meta name="viewport" content="width=1080">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,500..900&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@500..800&family=Archivo:wdth,wght@62..125,500..900&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=League+Gothic&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    LA PANENKA — OVERLAY REACT VERTICAL 1080 x 1920 (TikTok LIVE Studio)
    Scènes : ?scene=mitemps | resume | info | classement | debat | pause
    Match suivi : &equipe=real madrid (score en direct, gratuit, sans clé)
-   Thèmes : &theme=ldc (Ligue des champions) | &theme=liga (LaLiga)
+   La DA se choisit TOUTE SEULE selon la compétition du match de l'équipe suivie (LDC, LaLiga, Premier League…).
+   Pour forcer : &theme=ldc | liga | premier
    Textes : &titre=…  &source=…  &question=…  &tag=…
    Thème Ligue des champions : &theme=ldc (+ &key=… pour le multiplex des scores en direct)
    Les zones "écran" et "caméra" sont transparentes : mets ta capture
@@ -245,6 +246,56 @@ body{font-family:var(--ui);color:var(--cream)}
 [data-theme=liga] #pause .count{background:var(--acc);color:#fff}
 @keyframes llTurn{0%,22%{transform:rotate(0)}25%,47%{transform:rotate(90deg)}50%,72%{transform:rotate(180deg)}75%,97%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
 #ligaDec .t{transform-box:fill-box;transform-origin:center;animation:llTurn 9s cubic-bezier(.7,0,.2,1) infinite}
+
+/* ===== Thème Premier League : refonte Nomad 2023 — toile blanche, cartes violet, crinière en bandes de dégradés qui avancent ===== */
+[data-theme=premier]{--nav:#37003c;--navm:#4b0a52;--navd:#37003c;--acc:#00ff85;--red:#e90052;--cream:#ffffff;--muted:rgba(255,255,255,.66);--bgc:#ffffff;
+  --anton:"Figtree",Arial,sans-serif;--cond:"Figtree",Arial,sans-serif;--ui:"Figtree",system-ui,sans-serif;
+  --grad:linear-gradient(100deg,#ebff00,#00ff85);--g2:linear-gradient(100deg,#04f5ff,#963cff);--g3:linear-gradient(100deg,#ff8a00,#e90052 55%,#963cff);--sh:0 14px 30px rgba(55,0,60,.28)}
+[data-theme=premier] .nldc{display:none}
+[data-theme=premier] #plDec{display:inline!important}
+[data-theme=premier] :is(#title,#infoTitle,#debQ,#mt .nm,#pause h1,.marq div,#debBox .join b,#mt .sc,#bug .s,.tb .r .pos,.tb .r .pt,.tc .chip,#pause .count,#band .wm b){font-weight:800;letter-spacing:-.03em}
+[data-theme=premier] :is(.tag,.chip,#debBox .k,#band .m,.tb .tt,#mt .st,.tb .r){font-weight:800}
+[data-theme=premier] :is(#title,#infoTitle,#debQ,#mt .nm,#debBox .join b){text-transform:none}
+[data-theme=premier] #title{font-size:42px}[data-theme=premier] #infoTitle{font-size:58px}[data-theme=premier] #debQ{font-size:62px;line-height:1.05}
+[data-theme=premier] #debBox .join b{font-size:36px}
+[data-theme=premier] #head{left:28px;width:1024px;padding:0 20px;border-radius:22px;background:var(--nav);box-shadow:var(--sh)}
+[data-theme=premier] .tag{background:var(--grad);color:#37003c;border-radius:999px;font-size:22px}
+[data-theme=premier] .tag.red{background:var(--g3);color:#fff}
+[data-theme=premier] .chip{border-radius:999px;background:#37003c;box-shadow:none}
+[data-theme=premier] .chip.y{background:var(--grad);color:#37003c}
+[data-theme=premier] .frame i{border-color:#963cff}
+[data-theme=premier] .frame i:nth-child(3),[data-theme=premier] .frame i:nth-child(4){border-color:#00ff85}
+[data-theme=premier] .frame.cam i{border-color:#37003c;opacity:1}
+[data-theme=premier] .frame .rim{box-shadow:0 0 0 3px #37003c,var(--sh)}
+[data-theme=premier] :is(#infoBox,#band,.tb,#mt,#bug){background:var(--nav);box-shadow:var(--sh)}
+[data-theme=premier] :is(#infoBox,#band,.tb,#mt,#debBox){border-radius:22px}
+[data-theme=premier] #infoBox::before{background:var(--g3)}
+[data-theme=premier] #infoSrc b{color:#00ff85}
+[data-theme=premier] #debBox{background:var(--grad);color:#37003c;box-shadow:var(--sh)}
+[data-theme=premier] #debBox .k::before{background:#37003c}
+[data-theme=premier] #debBox .join{background:#37003c}
+[data-theme=premier] #debBox .jic{background:#00ff85}
+[data-theme=premier] #band .wm{background:var(--grad)}[data-theme=premier] #band .wm b{color:#37003c}
+[data-theme=premier] #band .m em{color:#00ff85}
+[data-theme=premier] .tb .r .z1,[data-theme=premier] #big .lg .z1{background:var(--g2);color:#fff}
+[data-theme=premier] .tb .r .zr,[data-theme=premier] #big .lg .zr{background:var(--g3);color:#fff}
+[data-theme=premier] .tb .r.me{background:rgba(0,255,133,.14);box-shadow:inset 4px 0 0 #00ff85}
+[data-theme=premier] .tb .r .up{color:#00ff85}[data-theme=premier] .tb .lv{background:#ff4f8b}
+[data-theme=premier] .tb .tt em{color:#00ff85}
+[data-theme=premier] #mt .cr{background:#fff;border-radius:50%;box-shadow:0 0 0 5px #fff,0 0 0 10px var(--c)}
+[data-theme=premier] #mt .sc i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=premier] #mt .st{background:var(--grad);color:#37003c;border-radius:999px}
+[data-theme=premier] #mt .st.live{background:var(--g3);color:#fff}
+[data-theme=premier] #bug .st{color:#00ff85}[data-theme=premier] #bug .st.live{color:#ff4f8b}
+[data-theme=premier] #pause h1{color:#37003c}
+[data-theme=premier] #pause h1 span{background:var(--g2);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=premier] #pause p{color:rgba(55,0,60,.7)}
+[data-theme=premier] #pause .logo{box-sizing:content-box;padding:16px 26px;border-radius:20px;background:#37003c}
+[data-theme=premier] #pause .count{background:#37003c;color:#fff;border-radius:999px}
+[data-theme=premier] .marq{background:var(--grad);color:#37003c}[data-theme=premier] .marq.b{background:#37003c;color:#fff}
+#plDec .ep-run{animation:eplRun var(--d,14s) linear infinite}
+#plDec .ep-run.rev{animation-direction:reverse}
+@keyframes eplRun{to{transform:translate(90px,120px)}}
 /* scènes */
 [data-scene=pause] #pause{display:block}
 [data-scene=pause] :is(#head,#band){display:none}
@@ -282,6 +333,7 @@ body{font-family:var(--ui);color:var(--cream)}
         <g class="ldc-beamR"><polygon points="930,-40 1040,-40 750,1560 480,1560" fill="url(#ldcBeam)"/></g>
         <g fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"><ellipse cx="540" cy="-300" rx="520" ry="460"/><ellipse cx="540" cy="-300" rx="720" ry="640"/><ellipse cx="540" cy="-300" rx="930" ry="830"/><ellipse cx="540" cy="2250" rx="900" ry="560"/></g>
       </g>
+      <g id="plDec" style="display:none"><defs><linearGradient id="epA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ebff00"/><stop offset="1" stop-color="#00ff85"/></linearGradient><linearGradient id="epB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04f5ff"/><stop offset="1" stop-color="#963cff"/></linearGradient><linearGradient id="epC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a00"/><stop offset=".55" stop-color="#e90052"/><stop offset="1" stop-color="#963cff"/></linearGradient></defs></g>
       <g id="ligaDec" style="display:none"><rect width="1080" height="1920" fill="url(#ligaGlow)"/><g id="ligaTiles"></g></g>
       <rect width="1080" height="1920" filter="url(#grain)"/>
     </g>
@@ -330,14 +382,24 @@ const $=id=>document.getElementById(id), qs=new URLSearchParams(location.search)
 const get=(k,d)=>{const v=qs.get(k); return v&&v.trim()?v.trim():d;};
 const SCENE=(get("scene","resume")).toLowerCase();
 document.documentElement.dataset.scene=SCENE;
-let THEME=(get("theme","")).toLowerCase(); if(THEME==="laliga") THEME="liga"; if(THEME) document.documentElement.dataset.theme=THEME;
+const TH_ALIAS={laliga:"liga",pl:"premier",epl:"premier",premierleague:"premier"};
+const TH_PARAM=(t=>TH_ALIAS[t]||t)((get("theme","")).toLowerCase());
+let THEME="";
 /* compétition du classement et du score (données ESPN, gratuites, sans clé) */
 const LGS={
   ldc:{espn:"uefa.champions",name:"LDC",z:p=>p<=8?"z1":p<=24?"z2":"z3",leg:[["z1","Top 8 : qualifiés en 8es"],["z2","9 à 24 : barrages"],["z3","Éliminés"]]},
   liga:{espn:"esp.1",name:"LaLiga",z:p=>p<=4?"z1":p<=6?"z2":p>=18?"zr":"",leg:[["z1","Ligue des champions"],["z2","Ligue Europa / Conférence"],["zr","Relégation"]]},
-  l1:{espn:"fra.1",name:"Ligue 1",z:p=>p<=4?"z1":p<=6?"z2":p>=16?"zr":"",leg:[["z1","Ligue des champions"],["z2","Ligue Europa / Conférence"],["zr","Barrage et relégation"]]}
+  premier:{espn:"eng.1",name:"Premier League",z:p=>p<=4?"z1":p<=5?"z2":p>=18?"zr":"",leg:[["z1","Ligue des champions"],["z2","Ligue Europa"],["zr","Relégation"]]},
+  l1:{espn:"fra.1",name:"Ligue 1",z:p=>p<=4?"z1":p<=6?"z2":p>=16?"zr":"",leg:[["z1","Ligue des champions"],["z2","Ligue Europa / Conférence"],["zr","Barrage et relégation"]]},
+  seriea:{espn:"ita.1",name:"Serie A",z:p=>p<=4?"z1":p<=6?"z2":p>=18?"zr":"",leg:[["z1","Ligue des champions"],["z2","Ligue Europa / Conférence"],["zr","Relégation"]]},
+  bundes:{espn:"ger.1",name:"Bundesliga",z:p=>p<=4?"z1":p<=6?"z2":p>=17?"zr":"",leg:[["z1","Ligue des champions"],["z2","Ligue Europa / Conférence"],["zr","Relégation"]]},
+  europa:{espn:"uefa.europa",name:"Ligue Europa",z:p=>p<=8?"z1":p<=24?"z2":"z3",leg:[["z1","Top 8 : qualifiés en 8es"],["z2","9 à 24 : barrages"],["z3","Éliminés"]]},
+  conf:{espn:"uefa.europa.conf",name:"Ligue Conférence",z:p=>p<=8?"z1":p<=24?"z2":"z3",leg:[["z1","Top 8 : qualifiés en 8es"],["z2","9 à 24 : barrages"],["z3","Éliminés"]]}
 };
-const LG=LGS[(get("ligue",THEME==="liga"?"liga":"ldc")).toLowerCase()]||LGS.ldc;
+/* compétition -> DA. L'ordre sert à la recherche du match du jour de l'équipe suivie. */
+const DETECT=[["uefa.champions","ldc","ldc"],["esp.1","liga","liga"],["eng.1","premier","premier"],["fra.1","l1",""],["ita.1","seriea",""],["ger.1","bundes",""],["uefa.europa","europa",""],["uefa.europa.conf","conf",""]];
+const TH_LG={ldc:"ldc",liga:"liga",premier:"premier"};
+let LG=LGS[(get("ligue",TH_LG[TH_PARAM]||"ldc")).toLowerCase()]||LGS.ldc;
 
 /* mise à l'échelle 1080x1920 dans la fenêtre */
 function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);const st=$("stage");st.style.transform="scale("+s+")";st.style.left=((innerWidth-1080*s)/2)+"px";st.style.top=((innerHeight-1920*s)/2)+"px";}
@@ -351,7 +413,7 @@ function rr(x,y,w,h,r){return `M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+
 
 const titre=get("titre",""), tag=get("tag","");
 const SC={
-  resume:{tag:THEME==="ldc"?"LDC":THEME==="liga"?"LaLiga":"Résumé",title:titre||(THEME==="ldc"?"La soirée européenne":"Le résumé du match"),scr:"Résumé"},
+  resume:{tag:"Résumé",title:titre||"Le résumé du match",scr:"Résumé"},
   mitemps:{tag:"Mi-temps",title:titre||"",scr:"Écran"},
   classement:{tag:"Classement",title:titre||LG.name,scr:"Écran"},
   info:{tag:"Info",title:"",scr:"La source"},
@@ -474,9 +536,10 @@ function calc(){
 }
 function table(id,per){
   const el=$(id), rows=el.querySelector(".rows"), pg=el.querySelector(".pg"); let page=0;
-  el.querySelectorAll(".lgn").forEach(x=>x.textContent="Classement "+LG.name);
-  const lg=el.querySelector(".lg"); if(lg) lg.innerHTML=LG.leg.map(([z,t])=>'<span><i class="'+z+'"></i>'+esc(t)+'</span>').join("");
-  const o={draw(){
+  const lg=el.querySelector(".lg");
+  const label=()=>{ el.querySelectorAll(".lgn").forEach(x=>x.textContent="Classement "+LG.name); if(lg) lg.innerHTML=LG.leg.map(([z,t])=>'<span><i class="'+z+'"></i>'+esc(t)+'</span>').join(""); };
+  label();
+  const o={label,draw(){
     if(!ROWS.length) return;
     const pages=Math.ceil(ROWS.length/per); page=page%pages;
     pg.textContent=pages>1?(page*per+1)+"-"+Math.min(ROWS.length,page*per+per)+" / "+ROWS.length:ROWS.length+" équipes";
@@ -491,10 +554,53 @@ if(SCENE==="debat" && get("classement","1")!=="0"){ box("tbl",1306); TABS.push(t
 if(SCENE==="classement"){ TABS.push(table("big",20)); }
 async function fSB(){ try{ const j=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+LG.espn+"/scoreboard?dates="+ymd()).then(r=>r.json()); EV=j.events||[]; renderMatch(); renderMx(); calc(); }catch(e){} }
 async function fST(){ try{ const j=await fetch("https://site.api.espn.com/apis/v2/sports/soccer/"+LG.espn+"/standings").then(r=>r.json()); ST=((j.children||[])[0]||{}).standings?.entries||[]; calc(); }catch(e){} }
+/* ===== DA automatique : on cherche le match du jour de l'équipe suivie dans chaque compétition ===== */
+const RTAG={ldc:"LDC",liga:"LaLiga",premier:"Premier League"};
+function applyTheme(th){
+  if(th===THEME) return; THEME=th;
+  if(th) document.documentElement.dataset.theme=th; else delete document.documentElement.dataset.theme;
+  if(SCENE==="resume" && !tag) $("tagTxt").textContent=RTAG[th]||"Résumé";
+  if(th==="liga") buildLiga();
+  if(th==="premier") buildPremier();
+}
+function applyLeague(key){
+  if(!LGS[key] || LGS[key]===LG) return false; LG=LGS[key]; ROWS=[]; ST=[];
+  TABS.forEach(t=>t.label()); if(SCENE==="classement" && !titre) $("title").textContent=LG.name;
+  return true;
+}
+const DKEY="lp_det_"+EQ+"_"+ymd();
+async function detect(){
+  try{
+    const res=await Promise.all(DETECT.map(([slug])=>fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+slug+"/scoreboard?dates="+ymd()).then(r=>r.json()).catch(()=>({}))));
+    const i=res.findIndex(j=>(j.events||[]).some(e=>sides(e).some(c=>c&&isMe(c.team))));
+    if(i<0) return;
+    const [,lg,th]=DETECT[i];
+    try{ localStorage.setItem(DKEY,JSON.stringify([lg,th])); }catch(e){}
+    if(!TH_PARAM) applyTheme(th);
+    if(!qs.get("ligue") && !TH_PARAM && applyLeague(lg)){ fSB(); if(TABS.length) fST(); }
+  }catch(e){}
+}
+applyTheme(TH_PARAM);
+if(!TH_PARAM && !qs.get("ligue")){
+  try{ const c=JSON.parse(localStorage.getItem(DKEY)||"null"); if(c){ applyLeague(c[0]); applyTheme(c[1]); } }catch(e){}
+  detect();
+}
 if(SCENE!=="pause"){ fSB(); setInterval(fSB,30000); if(TABS.length){ fST(); setInterval(fST,120000); } }
 
+/* Premier League : grandes bandes de crinière à crans, en dégradés, qui avancent */
+function buildPremier(){
+  const g=$("plDec"); if(g.dataset.on) return; g.dataset.on=1;
+  const band=(x0,W)=>{const L=[],R=[];let x=x0,y=-480;const P=120,dx=150,t=60;
+    while(y<2200){L.push([x,y],[x+dx,y+P]);R.push([x+W,y],[x+W+dx,y+P]);x+=dx-t;y+=P;L.push([x,y]);R.push([x+W,y]);}
+    return "M"+L.concat(R.reverse()).map(q=>q[0]+" "+q[1]).join(" L")+"Z";};
+  let h="";
+  [[-560,170,"url(#epA)",13,""],[-260,110,"#963cff",17,"rev"],[80,90,"url(#epB)",15,""],[-1060,150,"url(#epC)",19,"rev"],[330,70,"url(#epA)",21,"rev"]].forEach(([x0,W,f,d,rv])=>{
+    h+='<g class="ep-run '+rv+'" style="--d:'+d+'s"><path d="'+band(x0,W)+'" fill="'+f+'"/></g>';});
+  g.insertAdjacentHTML("beforeend",h);
+}
 /* LaLiga : pièces du code qui pivotent dans les coins */
-if(THEME==="liga"){
+function buildLiga(){
+  if($("ligaTiles").innerHTML) return;
   let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
   const P=["ll-qc","ll-tr","ll-cut","ll-half"], C=["#ff4b44","#ff4b44","#ff4b44","#f6f4f1","#1d1d4a","#00d6d6"];
   let g="";
