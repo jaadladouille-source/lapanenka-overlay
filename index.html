@@ -2157,12 +2157,58 @@ function update(f){
   refreshTheme();
   setTeamColors(f);
   // partage le match en cours avec l'overlay react (scènes mi-temps, débat, classement…) : même site, même mémoire
+  if(!S.demo && !f.__espn){ try{ localStorage.setItem("lp_fx_"+f.fixture.id,JSON.stringify(f)); }catch(e){} }
   if(!S.demo && first){ try{ localStorage.setItem("lp_match",JSON.stringify({home:f.teams.home.name,away:f.teams.away.name,lid:f.league&&f.league.id,at:Date.now()})); }catch(e){} }
   if(!S.demo) syncClock(f);
   renderScore(f,prev); renderStats(f); renderLineups(f); renderEvents(f); renderResult(f);
   detect(f,first);
   statusMoment(f,first);
   refreshTabs();
+}
+
+/* ---------- Secours ESPN : si API-Football est bloqué (quota du jour), le score continue via ESPN ---------- */
+const EQ_HINT=nrm(qs.get("equipe")||"");
+function espnStatus(ev){
+  const t=ev.status?.type||{}, st=t.state, per=ev.status?.period||0;
+  const m=String(ev.status?.displayClock||"").match(/(\d+)'?(?:\s*\+\s*(\d+))?/);
+  const el=m?+m[1]:0, ex=m&&m[2]?+m[2]:null;
+  if(st==="pre") return {short:"NS",elapsed:null,extra:null};
+  if(st==="post") return {short:"FT",elapsed:90,extra:null};
+  if(t.name==="STATUS_HALFTIME"||t.shortDetail==="HT") return {short:"HT",elapsed:45,extra:null};
+  return {short:per>=3?"ET":per===2?"2H":"1H",elapsed:el,extra:ex};
+}
+async function espnFallback(){
+  const base=S.fx;
+  const d=new Date(), ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  const ids=base&&ESPN_LG[base.league.id] ? [base.league.id] : Object.keys(ESPN_LG).map(Number);
+  for(const lid of ids){
+    let sb; try{ sb=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+ESPN_LG[lid]+"/scoreboard?dates="+ymd).then(r=>r.json()); }catch(e){ continue; }
+    const ev=(sb.events||[]).find(e=>{ const c=(e.competitions||[])[0]?.competitors||[];
+      if(base) return c.some(x=>sameTeam(x.team,base.teams.home.name)) && c.some(x=>sameTeam(x.team,base.teams.away.name));
+      return EQ_HINT && c.some(x=>[x.team.displayName,x.team.shortDisplayName].some(v=>nrm(v).includes(EQ_HINT))); });
+    if(!ev) continue;
+    const comp=ev.competitions[0], H=comp.competitors.find(x=>x.homeAway==="home")||comp.competitors[0], A=comp.competitors.find(x=>x.homeAway==="away")||comp.competitors[1];
+    const f = base ? JSON.parse(JSON.stringify(base)) : {
+      fixture:{id:cfg.fixtureId||ev.id,timestamp:Math.floor(new Date(ev.date).getTime()/1000),status:{},venue:{name:comp.venue?.fullName||""},referee:null},
+      league:{id:lid,name:(sb.leagues||[])[0]?.name||"",logo:(sb.leagues||[])[0]?.logos?.[0]?.href||"",round:""},
+      teams:{home:{id:"e"+H.team.id,name:H.team.displayName,logo:H.team.logo},away:{id:"e"+A.team.id,name:A.team.displayName,logo:A.team.logo}},
+      goals:{home:null,away:null},events:[],statistics:[],lineups:[]};
+    const S2=espnStatus(ev); Object.assign(f.fixture.status,S2);
+    if(S2.short!=="NS"){ f.goals.home=+H.score||0; f.goals.away=+A.score||0; }
+    // buteurs : on complète les buts manquants avec ceux d'ESPN (sans toucher au reste)
+    const det=(comp.details||[]);
+    [["home",H],["away",A]].forEach(([side,C])=>{
+      const tid=f.teams[side].id, have=goalsOf(f,side).length;
+      const eg=det.filter(x=>x.scoringPlay&&x.team&&String(x.team.id)===String(C.team.id));
+      eg.slice(have).forEach(x=>{ const m=String(x.clock?.displayValue||"").match(/(\d+)'?(?:\s*\+\s*(\d+))?/);
+        (f.events=f.events||[]).push({time:{elapsed:m?+m[1]:0,extra:m&&m[2]?+m[2]:null},team:{id:tid,name:f.teams[side].name,logo:f.teams[side].logo},player:{name:x.athletesInvolved?.[0]?.displayName||""},assist:{name:null},type:"Goal",detail:x.ownGoal?"Own Goal":x.penaltyKick?"Penalty":"Normal Goal"}); });
+      if(!base) det.filter(x=>!x.scoringPlay&&(x.yellowCard||x.redCard)&&String(x.team?.id)===String(C.team.id)).forEach(x=>{ const m=String(x.clock?.displayValue||"").match(/(\d+)/);
+        f.events.push({time:{elapsed:m?+m[1]:0,extra:null},team:{id:tid,name:f.teams[side].name,logo:f.teams[side].logo},player:{name:x.athletesInvolved?.[0]?.displayName||""},assist:{name:null},type:"Card",detail:x.redCard?"Red Card":"Yellow Card"}); });
+    });
+    f.events.sort((a,b)=>(a.time.elapsed+(a.time.extra||0)/100)-(b.time.elapsed+(b.time.extra||0)/100));
+    update(f); return true;
+  }
+  return false;
 }
 
 /* ---------- API-Football ---------- */
@@ -2187,6 +2233,7 @@ async function poll(){
   let next=cfg.pollSeconds;
   try{
     if(!cfg.fixtureId && cfg.teamId){ const id=await findTeamFixture(); if(!id){ S.error="pas de match aujourd'hui pour l'équipe suivie ("+cfg.teamId+")"; setStatus(); clearTimeout(pollT); pollT=setTimeout(poll,3600e3); return; } cfg.fixtureId=id; }
+    if(!S.fx && cfg.fixtureId){ try{ const sv=JSON.parse(localStorage.getItem("lp_fx_"+cfg.fixtureId)||"null"); if(sv) S.fx=sv; }catch(e){} }
     const res=await api("fixtures?id="+cfg.fixtureId);   // "id" (un seul match) : autorisé sur le plan gratuit
     const main=res[0];
     if(!main) throw new Error("Match "+cfg.fixtureId+" introuvable");
@@ -2204,7 +2251,10 @@ async function poll(){
     }
     renderTicker(); refreshTabs();
     S.error=null; setStatus();
-  }catch(e){ S.error=e.message; setStatus(); next=Math.max(120,cfg.pollSeconds); }
+  }catch(e){
+    let ok=false; if(!S.demo){ try{ ok=await espnFallback(); }catch(x){} }
+    S.error=(ok?"secours ESPN actif · ":"")+e.message; setStatus(); next=ok?30:Math.max(120,cfg.pollSeconds);
+  }
   clearTimeout(pollT); pollT=setTimeout(poll,next*1000);
 }
 function setStatus(){
