@@ -2206,6 +2206,16 @@ async function espnFallback(){
         f.events.push({time:{elapsed:m?+m[1]:0,extra:null},team:{id:tid,name:f.teams[side].name,logo:f.teams[side].logo},player:{name:x.athletesInvolved?.[0]?.displayName||""},assist:{name:null},type:"Card",detail:x.redCard?"Red Card":"Yellow Card"}); });
     });
     f.events.sort((a,b)=>(a.time.elapsed+(a.time.extra||0)/100)-(b.time.elapsed+(b.time.extra||0)/100));
+    // stats en direct depuis ESPN (possession, tirs, corners, fautes, jaunes)
+    if(S2.short!=="NS") try{
+      const sm=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+ESPN_LG[lid]+"/summary?event="+ev.id).then(r=>r.json());
+      const MAP={possessionPct:["Ball Possession",v=>v+"%"],totalShots:["Total Shots"],shotsOnTarget:["Shots on Goal"],wonCorners:["Corner Kicks"],foulsCommitted:["Fouls"],yellowCards:["Yellow Cards"]};
+      const st=[];
+      (sm.boxscore?.teams||[]).forEach(t=>{ const side=String(t.team.id)===String(H.team.id)?"home":String(t.team.id)===String(A.team.id)?"away":null; if(!side) return;
+        const list=(t.statistics||[]).filter(x=>MAP[x.name]).map(x=>({type:MAP[x.name][0],value:MAP[x.name][1]?MAP[x.name][1](x.displayValue):+x.displayValue}));
+        st.push({team:{id:f.teams[side].id},statistics:list}); });
+      if(st.length===2) f.statistics=st;
+    }catch(e){}
     update(f); return true;
   }
   return false;
