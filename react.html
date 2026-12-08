@@ -10,7 +10,7 @@
 <style>
 /* =====================================================================
    LA PANENKA — OVERLAY REACT VERTICAL 1080 x 1920 (TikTok LIVE Studio)
-   Scènes : ?scene=mitemps | resume | info | classement | debat | pause
+   Scènes : ?scene=mitemps | resume | info | classement | debat | affiches | pause
    Match suivi : &equipe=real madrid (score en direct, gratuit, sans clé)
    La DA se choisit TOUTE SEULE selon la compétition du match de l'équipe suivie (LDC, LaLiga, Premier League…).
    Pour forcer : &theme=ldc | liga | premier
@@ -214,6 +214,45 @@ body{font-family:var(--ui);color:var(--cream)}
 [data-theme=ldc] #mt .sc i{color:#00d9f7}
 #band.mxon .m{display:none}
 
+/* Scène affiches : tous les matchs de la soirée, en direct */
+#aff{left:40px;top:876px;width:1000px;height:620px;border-radius:16px;background:var(--navd);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);padding:18px 22px 16px;overflow:hidden}
+#aff .th{display:flex;justify-content:space-between;align-items:center;height:32px}
+#aff .tt{display:flex;align-items:center;gap:10px;font:800 23px/1 var(--cond);letter-spacing:1.4px;text-transform:uppercase}
+#aff .tt em{font-style:normal;color:var(--acc)}
+#aff .lv{width:11px;height:11px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+#aff .pg{font:700 16px/1 var(--ui);color:var(--muted)}
+#aff .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:100px;gap:10px 16px;margin-top:12px;transition:opacity .35s}
+#aff .grid.fade{opacity:0}
+#aff .g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);overflow:hidden}
+#aff .tm{display:flex;align-items:center;gap:10px;min-width:0}
+#aff .tm.a{flex-direction:row-reverse}
+#aff .tm img{flex:none;width:46px;height:46px;object-fit:contain}
+#aff .tm b{font:400 32px/1 var(--anton);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+#aff .mid{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px}
+#aff .sc{font:400 46px/.9 var(--anton);letter-spacing:1px;white-space:nowrap}
+#aff .sc.pre{font-size:30px;color:var(--muted)}
+#aff .st{font:800 15px/1 var(--ui);letter-spacing:.6px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+#aff .g.live .st{color:var(--red)}
+#aff .g.live .st::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--red);vertical-align:1px;animation:blink 1.2s infinite}
+#aff .g.post{opacity:.72}
+#aff .g.me{box-shadow:inset 0 0 0 3px var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+#aff .g.goal{animation:affGoal 1s ease-in-out 6}
+#aff .g.goal::after{content:"BUT";position:absolute;right:10px;top:8px;padding:3px 8px;border-radius:5px;background:var(--red);color:#fff;font:800 13px/1 var(--ui);letter-spacing:1px}
+@keyframes affGoal{50%{box-shadow:inset 0 0 0 3px var(--red);background:color-mix(in srgb,var(--red) 22%,transparent)}}
+#aff .none{grid-column:1/-1;align-self:center;text-align:center;font:700 24px/1.3 var(--ui);color:var(--muted)}
+[data-theme=ldc] #aff{background:rgba(0,0,64,.85);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
+[data-theme=ldc] #aff .tt{font-family:var(--ui);font-size:19px}
+[data-theme=ldc] #aff .g.me{box-shadow:inset 0 0 0 3px #00d9f7}
+[data-theme=ldc] #aff .sc{font-size:54px}[data-theme=ldc] #aff .tm b{font-size:36px}
+[data-theme=liga] #aff{background:var(--nav);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
+[data-theme=liga] #aff::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--acc)}
+[data-theme=liga] :is(#aff .sc,#aff .tm b){font-weight:900;font-stretch:125%;letter-spacing:0}
+[data-theme=liga] #aff .sc{font-size:38px}[data-theme=liga] #aff .tm b{font-size:26px}
+[data-theme=premier] #aff{background:var(--nav);box-shadow:var(--sh);border-radius:22px}
+[data-theme=premier] :is(#aff .sc,#aff .tm b){font-weight:800;letter-spacing:-.03em}
+[data-theme=premier] #aff .sc{font-size:40px}[data-theme=premier] #aff .tm b{font-size:28px}
+[data-theme=premier] #aff .g.me{box-shadow:inset 0 0 0 3px #00ff85}
+
 /* ===== Thème LaLiga : nuit bleutée, corail, typo à largeur variable, pièces du code qui pivotent ===== */
 [data-theme=liga]{--nav:#11112f;--navm:#1b1b44;--navd:#07071d;--acc:#ff4b44;--red:#ff4b44;--cream:#f6f4f1;--muted:rgba(246,244,241,.6);--bgc:#07071d;
   --anton:"Archivo","Arial Narrow",sans-serif;--cond:"Archivo","Arial Narrow",sans-serif;--ui:"Manrope",system-ui,sans-serif}
@@ -363,6 +402,8 @@ body{font-family:var(--ui);color:var(--cream)}
   <div id="tbl" class="abs tb hide"><div class="th"><span class="tt"><i class="lv"></i><span class="lgn">Classement</span> <em>en direct</em></span><span class="pg"></span></div><div class="rows"></div></div>
   <div id="big" class="abs tb hide"><div class="th"><span class="tt"><i class="lv"></i><span class="lgn">Classement</span> <em>en direct</em></span><span class="pg"></span></div><div class="rows"></div><div class="lg"></div></div>
 
+  <div id="aff" class="abs hide"><div class="th"><span class="tt"><i class="lv"></i><span class="lgn">Les affiches</span> <em>en direct</em></span><span class="pg"></span></div><div class="grid"></div></div>
+
   <div id="band" class="abs"><div class="wm"><b>LIVE</b></div><div class="msgs" id="msgs"></div></div>
 
   <div id="pause" class="abs">
@@ -418,6 +459,7 @@ const SC={
   classement:{tag:"Classement",title:titre||LG.name,scr:"Écran"},
   info:{tag:"Info",title:"",scr:"La source"},
   debat:{tag:"Débat",title:titre||"On en parle",scr:"Écran"},
+  affiches:{tag:"Multiplex",title:titre||"Les affiches du soir",scr:"Écran"},
   pause:{}
 }[SCENE]||{tag:"Réaction",title:titre||"",scr:"Écran"};
 
@@ -447,6 +489,9 @@ if(SCENE==="pause"){
     $("debBox").classList.add("mt"); $("debBox").querySelector(".k").textContent=get("titreq","La question de la mi-temps");
     $("debQ").textContent=get("question","Ça finit comment ce match ?");
     box("debBox",1126);
+  }else if(SCENE==="affiches"){
+    place("cam",40,282,1000,562);       // caméra
+    box("aff",876);                     // tous les matchs de la soirée
   }else if(SCENE==="classement"){
     place("cam",40,282,1000,562);       // caméra
     box("big",876);                     // classement complet en direct
@@ -513,7 +558,7 @@ function renderMatch(){
   }
 }
 function renderMx(){
-  if(SCENE==="pause"||get("multiplex","1")==="0") return;
+  if(SCENE==="pause"||SCENE==="affiches"||get("multiplex","1")==="0") return;
   const live=EV.filter(e=>e.status?.type?.state==="in");
   const band=$("band"); let el=$("mx");
   if(live.length<2){ if(el){el.remove(); band.classList.remove("mxon"); band.querySelector(".wm b").textContent="LIVE";} return; }
@@ -522,6 +567,28 @@ function renderMx(){
   if(!el){ el=document.createElement("div"); el.id="mx"; $("msgs").appendChild(el); band.classList.add("mxon"); band.querySelector(".wm b").textContent="MULTIPLEX"; }
   el.innerHTML='<div class="tr">'+html+html+'</div>';
 }
+/* scène affiches : grille de tous les matchs du jour de la compétition */
+const AFF={page:0,prev:{},goal:{}};
+function renderAff(){
+  if(SCENE!=="affiches") return;
+  const el=$("aff"), grid=el.querySelector(".grid"), pg=el.querySelector(".pg");
+  el.querySelector(".lgn").textContent="Les affiches "+LG.name;
+  if(!EV.length){ grid.innerHTML='<div class="none">Pas de match aujourd\'hui dans cette compétition</div>'; pg.textContent=""; return; }
+  const list=EV.slice().sort((x,y)=>new Date(x.date)-new Date(y.date)||String(x.name).localeCompare(String(y.name)));
+  const per=10, pages=Math.ceil(list.length/per); AFF.page%=pages;
+  const now=Date.now();
+  list.forEach(e=>{ const [h,a]=sides(e); if(!h||!a) return; const k=h.score+"-"+a.score; if(AFF.prev[e.id]!=null && AFF.prev[e.id]!==k && e.status?.type?.state==="in") AFF.goal[e.id]=now; AFF.prev[e.id]=k; });
+  const ab=t=>esc(t.abbreviation||tname(t).slice(0,3));
+  grid.innerHTML=list.slice(AFF.page*per,AFF.page*per+per).map(e=>{
+    const [h,a]=sides(e); if(!h||!a) return ""; const S=evStatus(e), st=e.status?.type?.state;
+    const me=isMe(h.team)||isMe(a.team), goal=AFF.goal[e.id] && now-AFF.goal[e.id]<60000;
+    const sc=S.pre?'<div class="sc pre">'+esc(new Date(e.date).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h"))+'</div>':'<div class="sc">'+esc(h.score)+' - '+esc(a.score)+'</div>';
+    const stt=S.pre?"Coup d'envoi":S.txt;
+    return '<div class="g'+(st==="in"?" live":"")+(st==="post"?" post":"")+(me?" me":"")+(goal?" goal":"")+'"><div class="tm"><img src="'+logo(h.team)+'" alt=""><b>'+ab(h.team)+'</b></div><div class="mid">'+sc+'<div class="st">'+esc(stt)+'</div></div><div class="tm a"><img src="'+logo(a.team)+'" alt=""><b>'+ab(a.team)+'</b></div></div>';
+  }).join("");
+  pg.textContent=pages>1?"Page "+(AFF.page+1)+" / "+pages:list.length+" matchs";
+}
+if(SCENE==="affiches") setInterval(()=>{ if(EV.length<=10) return; const g=$("aff").querySelector(".grid"); g.classList.add("fade"); setTimeout(()=>{AFF.page++;renderAff();g.classList.remove("fade");},350); },10000);
 function calc(){
   if(!ST.length) return;
   const T={}; ST.forEach(e=>{T[e.team.id]={team:e.team,name:tname(e.team),logo:logo(e.team),gp:stat(e,"gamesPlayed"),pts:stat(e,"points"),gd:stat(e,"pointDifferential"),gf:stat(e,"pointsFor"),pre:stat(e,"rank"),live:false,me:isMe(e.team)};});
@@ -556,7 +623,7 @@ function table(id,per){
 const TABS=[];
 if(SCENE==="debat" && get("classement","1")!=="0"){ box("tbl",1306); TABS.push(table("tbl",8)); }
 if(SCENE==="classement"){ TABS.push(table("big",20)); }
-async function fSB(){ try{ const j=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+LG.espn+"/scoreboard?dates="+ymd()).then(r=>r.json()); EV=j.events||[]; renderMatch(); renderMx(); calc(); }catch(e){} }
+async function fSB(){ try{ const j=await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/"+LG.espn+"/scoreboard?dates="+ymd()).then(r=>r.json()); EV=j.events||[]; renderMatch(); renderMx(); renderAff(); calc(); }catch(e){} }
 async function fST(){ try{ const j=await fetch("https://site.api.espn.com/apis/v2/sports/soccer/"+LG.espn+"/standings").then(r=>r.json()); ST=((j.children||[])[0]||{}).standings?.entries||[]; calc(); }catch(e){} }
 /* ===== DA automatique : on cherche le match du jour de l'équipe suivie dans chaque compétition ===== */
 const RTAG={ldc:"LDC",liga:"LaLiga",premier:"Premier League"};
