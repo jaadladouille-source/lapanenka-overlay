@@ -459,7 +459,7 @@ const SC={
   classement:{tag:"Classement",title:titre||LG.name,scr:"Écran"},
   info:{tag:"Info",title:"",scr:"La source"},
   debat:{tag:"Débat",title:titre||"On en parle",scr:"Écran"},
-  affiches:{tag:"Multiplex",title:titre||"Les affiches du soir",scr:"Écran"},
+  affiches:{tag:"Multiplex",title:titre||"Les affiches",scr:"Écran"},
   pause:{}
 }[SCENE]||{tag:"Réaction",title:titre||"",scr:"Écran"};
 
@@ -578,7 +578,8 @@ function renderAff(){
   const per=10, pages=Math.ceil(list.length/per); AFF.page%=pages;
   const now=Date.now();
   list.forEach(e=>{ const [h,a]=sides(e); if(!h||!a) return; const k=h.score+"-"+a.score; if(AFF.prev[e.id]!=null && AFF.prev[e.id]!==k && e.status?.type?.state==="in") AFF.goal[e.id]=now; AFF.prev[e.id]=k; });
-  const ab=t=>esc(t.abbreviation||tname(t).slice(0,3));
+  const AB={"bayern munich":"BAY","manchester united":"MUN","manchester city":"MCI","paris saintgermain":"PSG","real madrid":"RMA","atletico madrid":"ATM","borussia dortmund":"BVB","inter milan":"INT","ac milan":"MIL"};
+  const ab=t=>esc(AB[String(t.displayName||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z ]/g,"")]||t.abbreviation||tname(t).slice(0,3));
   grid.innerHTML=list.slice(AFF.page*per,AFF.page*per+per).map(e=>{
     const [h,a]=sides(e); if(!h||!a) return ""; const S=evStatus(e), st=e.status?.type?.state;
     const me=isMe(h.team)||isMe(a.team), goal=AFF.goal[e.id] && now-AFF.goal[e.id]<60000;
