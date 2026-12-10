@@ -1992,6 +1992,7 @@ const fmtN = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
 const tiktokUser = () => String(cfg.tiktok||cfg.handle||"").trim().replace(/^@/,"");
 function initSubs(){
   SUBS.base = Math.max(0, parseInt(cfg.subs,10)||0);
+  if(!SUBS.base){ try{ const s=JSON.parse(localStorage.getItem(SUBS_LS)||"null"); if(s && s.n>0) SUBS.base=s.n; }catch(e){} }
   if(!SUBS.base && S.demo) SUBS.base = 2860;              // aperçu en mode démo
   SUBS.goal = Math.max(100, parseInt(cfg.subGoal,10)||10000);
   SUBS.n = SUBS.base;
@@ -1999,6 +2000,7 @@ function initSubs(){
   if(!cfg.eulerKey){ try{ const s=JSON.parse(localStorage.getItem(SUBS_LS)||"null"); if(s && s.base===SUBS.base && Date.now()-s.at<12*3600e3 && s.n>SUBS.n) SUBS.n=s.n; }catch(e){} }
   renderSubs();
   if(S.demo) return;
+  if(cfg.eulerKey){ try{ localStorage.setItem("lp_euler",cfg.eulerKey); }catch(e){} }
   if(cfg.eulerKey && tiktokUser()) connectEuler();
   else if(SUBS.base) connectTikfinity();
 }
@@ -2033,7 +2035,7 @@ function addFollowers(k,who,test){
 /* Nouveau total exact (Euler Stream). quiet = synchronisation au début du live, sans fête. */
 function setFollowers(total,who,quiet){
   total=Math.round(Number(total)); if(!(total>0)) return;
-  const old=SUBS.n; SUBS.n=total; renderSubs(total>old);
+  const old=SUBS.n; SUBS.n=total; saveSubs(); renderSubs(total>old);
   if(!quiet && old && total>old) celebrate(old,total,who);
   else if(!quiet && who) celebrate(total,total,who);
 }
